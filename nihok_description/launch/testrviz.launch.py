@@ -6,7 +6,7 @@ from launch.substitutions import PathJoinSubstitution
 def generate_launch_description():
     pkg_share = FindPackageShare('my_robot_description')
 
-    # urdf_file = PathJoinSubstitution([pkg_share, 'urdf', 'pauli.urdf'])
+    urdf_file = PathJoinSubstitution([pkg_share, 'urdf', 'my_robot.urdf'])
 
     # Read URDF content at launch-generation time
     import os
@@ -17,7 +17,7 @@ def generate_launch_description():
     # Better: read relative to this file
     import pathlib
     this_dir = pathlib.Path(__file__).resolve().parent.parent
-    urdf_path = this_dir / 'urdf' / 'pauli.urdf'
+    urdf_path = this_dir / 'urdf' / 'my_robot.urdf'
     robot_description = urdf_path.read_text()
 
     robot_state_publisher_node = Node(

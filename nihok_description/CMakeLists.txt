@@ -1,28 +1,22 @@
 cmake_minimum_required(VERSION 3.8)
-project(pauli_description)
+project(testvis)
 
 if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   add_compile_options(-Wall -Wextra -Wpedantic)
 endif()
+install(
+  DIRECTORY launch urdf
+  DESTINATION share/${PROJECT_NAME}
+)
 
 # find dependencies
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(robot_state_publisher REQUIRED)
-# uncomment the following section in order to fill in
-# further dependencies manually.
-# find_package(<dependency> REQUIRED)
-
-
-
-
-
 install(
-  DIRECTORY launch urdf param world
+  DIRECTORY urdf  param world
   DESTINATION share/${PROJECT_NAME}
 )
-
-
 
 
 if(BUILD_TESTING)
@@ -36,6 +30,5 @@ if(BUILD_TESTING)
   set(ament_cmake_cpplint_FOUND TRUE)
   ament_lint_auto_find_test_dependencies()
 endif()
-
 
 ament_package()
