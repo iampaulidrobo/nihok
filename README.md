@@ -11,6 +11,7 @@ RViz and Gazebo Harmonic.
 nihok_ws/                  this repo is the ROS 2 workspace
 ├── YT/                    the channel: season plan, and per episode its script, description and source files
 ├── docker/                ROS 2 Jazzy + Gazebo Harmonic container, and the shell setup (bashrc)
+├── design/pauli/          Pauli, the mobile form: pose study, constraints and what the xacro needs
 └── src/
     └── nihok_description/ the robot: URDF/xacro, Gazebo world, RViz config, sensor bridge, launch files
 ```
