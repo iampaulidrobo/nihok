@@ -1,0 +1,17 @@
+# colcon output (rebuilt with: docker/run.sh colcon build --symlink-install)
+build/
+install/
+log/
+
+# editor and Blender leftovers
+.vscode/
+*.blend1
+
+# video and audio stay out of git; raw footage lives next to this workspace in 04-YouTube_Channel/
+*.mp4
+*.webm
+*.mkv
+*.mov
+*.movie
+*.wav
+*.mp3

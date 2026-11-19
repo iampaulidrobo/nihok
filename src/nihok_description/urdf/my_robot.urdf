@@ -1,0 +1,519 @@
+<robot name="nihok" version="1.0">
+  <joint name="n_castor_joint" type="continuous">
+    <limit lower="0" upper="0" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="0.00000 0.00000 0.00000" xyz="0.07000 0.00000 0.06000"/>
+    <parent link="n_chest_link"/>
+    <child link="n_castor_link"/>
+    <axis xyz="0.57735 0.57735 0.57735"/>
+  </joint>
+  <joint name="n_head_joint" type="revolute">
+    <limit lower="-3.14000" upper="3.14000" effort="0.00000" velocity="1.00000"/>
+    <origin rpy="-0.00000 -0.00000 -0.00000" xyz="0.00000 0.00000 0.05000"/>
+    <parent link="n_neck_link"/>
+    <child link="n_head_link"/>
+    <axis xyz="0.44721 0.77460 0.44721"/>
+  </joint>
+  <joint name="n_hleftmisc_joint" type="revolute">
+    <limit lower="-3.14000" upper="3.14000" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="0.00000 0.00000 0.00000" xyz="-0.00000 0.14000 -0.00000"/>
+    <parent link="n_hleftprimary_link"/>
+    <child link="n_hleftmisc_link"/>
+    <axis xyz="0.70711 0.00000 0.70711"/>
+  </joint>
+  <joint name="n_hleftprimary_joint" type="revolute">
+    <limit lower="-3.14000" upper="3.14000" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.12000 -0.00000"/>
+    <parent link="n_hleftsecondary_link"/>
+    <child link="n_hleftprimary_link"/>
+    <axis xyz="0.70711 0.00000 0.70711"/>
+  </joint>
+  <joint name="n_hleftsecondary_joint" type="revolute">
+    <limit lower="-3.14000" upper="3.14000" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.10000 0.05000"/>
+    <parent link="n_chest_link"/>
+    <child link="n_hleftsecondary_link"/>
+    <axis xyz="0.70711 0.00000 0.70711"/>
+  </joint>
+  <joint name="n_hrightmisc" type="revolute">
+    <limit lower="-3.14000" upper="3.14000" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="0.00000 0.00000 0.00000" xyz="-0.00000 -0.14000 -0.00000"/>
+    <parent link="n_hrightprimary_link"/>
+    <child link="n_hrightmisc_link"/>
+    <axis xyz="0.70711 0.00000 0.70711"/>
+  </joint>
+  <joint name="n_hrightprimary_joint" type="revolute">
+    <limit lower="0.00000" upper="3.14000" effort="10.00000" velocity="1.00000"/>
+    <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 -0.12000 -0.00000"/>
+    <parent link="n_hrightsecondary_link"/>
+    <child link="n_hrightprimary_link"/>
+    <axis xyz="0.70711 0.00000 0.70711"/>
+  </joint>
+  <joint name="n_hrightsecondary_joint" type="revolute">
+    <limit lower="0.00000" upper="3.14000" effort="0.00000" velocity="1.00000"/>
+    <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 -0.10000 0.05000"/>
+    <parent link="n_chest_link"/>
+    <child link="n_hrightsecondary_link"/>
+    <axis xyz="0.70711 0.00000 0.70711"/>
+  </joint>
+  <joint name="n_leftprimitive_joint" type="revolute">
+    <limit lower="-3.14000" upper="3.14000" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="0.00000 0.00000 0.00000" xyz="0.06000 0.07000 0.06000"/>
+    <parent link="n_chest_link"/>
+    <child link="n_leftprimitive_link"/>
+    <axis xyz="0.00000 1.00000 0.00000"/>
+  </joint>
+  <joint name="n_leftsecondary_joint" type="revolute">
+    <limit lower="0.00000" upper="0.00000" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="0.00000 0.00000 0.00000" xyz="0.06000 0.07000 -0.07000"/>
+    <parent link="n_chest_link"/>
+    <child link="n_leftsecondary_link"/>
+    <axis xyz="0.00000 1.00000 0.00000"/>
+  </joint>
+  <joint name="n_neck_joint" type="revolute">
+    <limit lower="-3.14000" upper="3.14000" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.00000 0.11000"/>
+    <parent link="n_chest_link"/>
+    <child link="n_neck_link"/>
+    <axis xyz="0.57735 0.57735 0.57735"/>
+  </joint>
+  <joint name="n_rightprimitive_joint" type="revolute">
+    <limit lower="-3.14000" upper="3.14000" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="0.00000 0.00000 0.00000" xyz="0.06000 -0.07000 0.06000"/>
+    <parent link="n_chest_link"/>
+    <child link="n_rightprimitive_link"/>
+    <axis xyz="0.00000 1.00000 0.00000"/>
+  </joint>
+  <joint name="n_rightsecondary_joint" type="revolute">
+    <limit lower="-3.14000" upper="3.14000" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="0.00000 0.00000 0.00000" xyz="0.06000 -0.07000 -0.07000"/>
+    <parent link="n_chest_link"/>
+    <child link="n_rightsecondary_link"/>
+    <axis xyz="0.00000 1.00000 0.00000"/>
+  </joint>
+  <joint name="n_vleftmisc_joint" type="revolute">
+    <limit lower="-3.14000" upper="3.14000" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="0.00000 0.00000 -0.00000" xyz="0.00000 0.00000 -0.24000"/>
+    <parent link="n_vleftprimary_link"/>
+    <child link="n_vleftmisc_link"/>
+    <axis xyz="0.70711 0.70711 0.00000"/>
+  </joint>
+  <joint name="n_vleftprimary_joint" type="revolute">
+    <limit lower="-3.14000" upper="3.14000" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="0.00000 0.00000 -0.00000" xyz="0.00000 0.00000 -0.23000"/>
+    <parent link="n_vleftsecondary_link"/>
+    <child link="n_vleftprimary_link"/>
+    <axis xyz="0.70711 0.70711 0.00000"/>
+  </joint>
+  <joint name="n_vleftsecondary_joint" type="revolute">
+    <limit lower="-3.14000" upper="3.14000" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.05000 -0.11000"/>
+    <parent link="n_chest_link"/>
+    <child link="n_vleftsecondary_link"/>
+    <axis xyz="0.70711 0.70711 0.00000"/>
+  </joint>
+  <joint name="n_vrightmisc_joint" type="revolute">
+    <limit lower="-3.14000" upper="3.14000" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="0.00000 0.00000 -0.00000" xyz="0.00000 0.00000 -0.24000"/>
+    <parent link="n_vrightprimary_link"/>
+    <child link="n_vrightmisc_link"/>
+    <axis xyz="0.70711 0.70711 0.00000"/>
+  </joint>
+  <joint name="n_vrightprimary_joint" type="revolute">
+    <limit lower="-3.14000" upper="3.14000" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="0.00000 0.00000 -0.00000" xyz="0.00000 0.00000 -0.23000"/>
+    <parent link="n_vrightsecondary_link"/>
+    <child link="n_vrightprimary_link"/>
+    <axis xyz="0.70711 0.70711 0.00000"/>
+  </joint>
+  <joint name="n_vrightsecondary_joint" type="revolute">
+    <limit lower="-3.14000" upper="3.14000" effort="0.00000" velocity="0.00000"/>
+    <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 -0.05000 -0.11000"/>
+    <parent link="n_chest_link"/>
+    <child link="n_vrightsecondary_link"/>
+    <axis xyz="0.70711 0.70711 0.00000"/>
+  </joint>
+  <link name="n_castor_link">
+    <collision name="n_castor_collision">
+      <origin rpy="-0.00000 -0.00000 -0.00000" xyz="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <sphere radius="0.01732"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00012" ixy="-0.00000" ixz="-0.00000" iyy="0.00012" iyz="-0.00000" izz="0.00012"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.00000 -0.00000"/>
+      <mass value="1.00000"/>
+    </inertial>
+    <visual name="n_castor">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="-0.00000 0.00000 0.00000"/>
+      <geometry>
+        <sphere radius="0.01500"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="n_chest_link">
+    <collision name="n_chest_collision">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.10000 0.20000 0.22500"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.15104" ixy="0.00000" ixz="0.00000" iyy="0.10104" iyz="0.00000" izz="0.08333"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.00000 0.00000"/>
+      <mass value="20.00000"/>
+    </inertial>
+    <visual name="n_chest">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <box size="0.10000 0.20000 0.22500"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="n_head_link">
+    <collision name="n_head_collision">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="-0.00000 0.00000 -0.02000"/>
+      <geometry>
+        <box size="0.05000 0.05000 0.03750"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00135" ixy="-0.00000" ixz="-0.00000" iyy="0.00135" iyz="-0.00000" izz="0.00083"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="-0.00000 -0.00000 0.04000"/>
+      <mass value="2.00000"/>
+    </inertial>
+    <visual name="n_head">
+      <origin rpy="-0.00000 0.00000 0.00000" xyz="-0.00000 -0.00000 0.04000"/>
+      <geometry>
+        <box size="0.05000 0.05000 0.07500"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="n_hleftmisc_link">
+    <collision name="n_hleftmisc_collision">
+      <origin rpy="0.00000 0.00000 -0.00000" xyz="0.00000 0.04000 -0.00000"/>
+      <geometry>
+        <box size="0.05000 0.07500 0.05000"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00068" ixy="-0.00000" ixz="-0.00000" iyy="0.00042" iyz="0.00000" izz="0.00068"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.04000 -0.00000"/>
+      <mass value="1.00000"/>
+    </inertial>
+    <visual name="n_hleftmisc">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.04000 -0.00000"/>
+      <geometry>
+        <box size="0.05000 0.07500 0.05000"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="n_hleftprimary_link">
+    <collision name="n_hleftprimary_collision">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.07000 -0.00000"/>
+      <geometry>
+        <box size="0.05000 0.12500 0.05000"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00302" ixy="0.00000" ixz="-0.00000" iyy="0.00083" iyz="0.00000" izz="0.00302"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="-0.00000 0.07000 -0.00000"/>
+      <mass value="2.00000"/>
+    </inertial>
+    <visual name="n_hleftprimary">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.07000 -0.00000"/>
+      <geometry>
+        <box size="0.05000 0.12500 0.05000"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="n_hleftsecondary_link">
+    <collision name="n_hleftsecondary_collision">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.06000 -0.00000"/>
+      <geometry>
+        <box size="0.05000 0.12500 0.05000"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00604" ixy="0.00000" ixz="-0.00000" iyy="0.00167" iyz="0.00000" izz="0.00604"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="-0.00000 0.06000 -0.00000"/>
+      <mass value="4.00000"/>
+    </inertial>
+    <visual name="n_hleftsecondary">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.06000 -0.00000"/>
+      <geometry>
+        <box size="0.05000 0.12500 0.05000"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="n_hrightmisc_link">
+    <collision name="n_hrightmisc_collision">
+      <origin rpy="0.00000 0.00000 -0.00000" xyz="-0.00000 -0.04000 0.00000"/>
+      <geometry>
+        <box size="0.05000 0.07500 0.05000"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00068" ixy="-0.00000" ixz="-0.00000" iyy="0.00042" iyz="0.00000" izz="0.00068"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 -0.04000 -0.00000"/>
+      <mass value="1.00000"/>
+    </inertial>
+    <visual name="n_hrightmisc">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 -0.04000 -0.00000"/>
+      <geometry>
+        <box size="0.05000 0.07500 0.05000"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="n_hrightprimary_link">
+    <collision name="n_hrightprimary_collision">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="-0.00000 -0.07000 -0.00000"/>
+      <geometry>
+        <box size="0.05000 0.12500 0.05000"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00302" ixy="0.00000" ixz="-0.00000" iyy="0.00083" iyz="0.00000" izz="0.00302"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="-0.00000 -0.07000 -0.00000"/>
+      <mass value="2.00000"/>
+    </inertial>
+    <visual name="n_hrightprimary">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 -0.07000 -0.00000"/>
+      <geometry>
+        <box size="0.05000 0.12500 0.05000"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="n_hrightsecondary_link">
+    <collision name="n_hrightsecondary_collision">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 -0.06000 -0.00000"/>
+      <geometry>
+        <box size="0.05000 0.12500 0.05000"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00604" ixy="0.00000" ixz="-0.00000" iyy="0.00167" iyz="0.00000" izz="0.00604"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 -0.06000 -0.00000"/>
+      <mass value="4.00000"/>
+    </inertial>
+    <visual name="n_hrightsecondary">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 -0.06000 -0.00000"/>
+      <geometry>
+        <box size="0.05000 0.12500 0.05000"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="n_leftprimitive_link">
+    <collision name="n_leftprimitive_collision">
+      <origin rpy="1.57080 0.00000 0.00000" xyz="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.02500" length="0.01000"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00033" ixy="0.00000" ixz="0.00000" iyy="0.00063" iyz="0.00000" izz="0.00033"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.00000 0.00000"/>
+      <mass value="2.00000"/>
+    </inertial>
+    <visual name="n_leftprimitive">
+      <origin rpy="1.57080 0.00000 0.00000" xyz="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.02500" length="0.01000"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="n_leftsecondary_link">
+    <collision name="n_leftsecondary_collision">
+      <origin rpy="1.57080 0.00000 0.00000" xyz="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.02500" length="0.01000"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00033" ixy="0.00000" ixz="0.00000" iyy="0.00063" iyz="0.00000" izz="0.00033"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.00000 0.00000"/>
+      <mass value="2.00000"/>
+    </inertial>
+    <visual name="n_leftsecondary">
+      <origin rpy="1.57080 0.00000 0.00000" xyz="0.00000 0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.02500" length="0.01000"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="n_neck_link">
+    <collision name="n_neck_collision">
+      <origin rpy="-0.00000 -0.00000 -0.00000" xyz="0.00000 0.00000 0.09000"/>
+      <geometry>
+        <box size="0.05000 0.05000 0.07500"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00033" ixy="-0.00000" ixz="-0.00000" iyy="0.00033" iyz="-0.00000" izz="0.00042"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="-0.00000 -0.00000 0.03000"/>
+      <mass value="1.00000"/>
+    </inertial>
+    <visual name="n_neck">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.00000 0.03000"/>
+      <geometry>
+        <box size="0.05000 0.05000 0.03750"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="n_rightprimitive_link">
+    <collision name="n_rightprimitive_collision">
+      <origin rpy="1.57080 0.00000 0.00000" xyz="0.00000 -0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.02500" length="0.01000"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00033" ixy="0.00000" ixz="0.00000" iyy="0.00062" iyz="0.00000" izz="0.00033"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 -0.00000 0.00000"/>
+      <mass value="2.00000"/>
+    </inertial>
+    <visual name="n_rightprimitive">
+      <origin rpy="1.57080 0.00000 0.00000" xyz="0.00000 -0.00000 0.00000"/>
+      <material name="Material.016"/>
+      <geometry>
+        <cylinder radius="0.02500" length="0.01000"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="n_rightsecondary_link">
+    <collision name="n_rightsecondary_collision">
+      <origin rpy="1.57080 0.00000 0.00000" xyz="0.00000 -0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.02500" length="0.01000"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00033" ixy="0.00000" ixz="0.00000" iyy="0.00063" iyz="-0.00000" izz="0.00033"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.00000 0.00000"/>
+      <mass value="2.00000"/>
+    </inertial>
+    <visual name="n_rightsecondary">
+      <origin rpy="1.57080 0.00000 0.00000" xyz="0.00000 -0.00000 0.00000"/>
+      <geometry>
+        <cylinder radius="0.02500" length="0.01000"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="n_vleftmisc_link">
+    <collision name="n_vleftmisc_collision">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="-0.00000 -0.00000 -0.07000"/>
+      <geometry>
+        <box size="0.05000 0.02000 0.12500"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00267" ixy="-0.00000" ixz="0.00000" iyy="0.00302" iyz="0.00000" izz="0.00048"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 -0.00000 -0.07000"/>
+      <mass value="2.00000"/>
+    </inertial>
+    <visual name="n_vleftmisc">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.00000 -0.07000"/>
+      <geometry>
+        <box size="0.05000 0.02000 0.12500"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="n_vleftprimary_link">
+    <collision name="n_vleftprimary_collision">
+      <origin rpy="0.00000 0.00000 -0.00000" xyz="-0.00000 -0.00000 -0.12000"/>
+      <geometry>
+        <box size="0.05000 0.02000 0.22500"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.01701" ixy="-0.00000" ixz="0.00000" iyy="0.01771" iyz="0.00000" izz="0.00097"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 -0.00000 -0.12000"/>
+      <mass value="4.00000"/>
+    </inertial>
+    <visual name="n_vleftprimary">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.00000 -0.12000"/>
+      <geometry>
+        <box size="0.05000 0.02000 0.22500"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="n_vleftsecondary_link">
+    <collision name="n_vleftsecondary_collision">
+      <origin rpy="0.00000 0.00000 -0.00000" xyz="-0.00000 -0.00000 -0.12000"/>
+      <geometry>
+        <box size="0.05000 0.02000 0.22500"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.03402" ixy="-0.00000" ixz="0.00000" iyy="0.03542" iyz="0.00000" izz="0.00193"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 -0.00000 -0.12000"/>
+      <mass value="8.00000"/>
+    </inertial>
+    <visual name="n_vleftsecondary">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.00000 -0.12000"/>
+      <geometry>
+        <box size="0.05000 0.02000 0.22500"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="n_vrightmisc_link">
+    <collision name="n_vrightmisc_collision">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.00000 -0.07000"/>
+      <geometry>
+        <box size="0.05000 0.02000 0.12500"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.00267" ixy="-0.00000" ixz="0.00000" iyy="0.00302" iyz="0.00000" izz="0.00048"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="-0.00000 0.00000 -0.07000"/>
+      <mass value="2.00000"/>
+    </inertial>
+    <visual name="n_vrightmisc">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.00000 -0.07000"/>
+      <geometry>
+        <box size="0.05000 0.02000 0.12500"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="n_vrightprimary_link">
+    <collision name="n_vrightprimary_collision">
+      <origin rpy="0.00000 0.00000 -0.00000" xyz="0.00000 0.00000 -0.12000"/>
+      <geometry>
+        <box size="0.05000 0.02000 0.22500"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.01701" ixy="-0.00000" ixz="0.00000" iyy="0.01771" iyz="0.00000" izz="0.00097"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="-0.00000 0.00000 -0.12000"/>
+      <mass value="4.00000"/>
+    </inertial>
+    <visual name="n_vrightprimary">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.00000 -0.12000"/>
+      <geometry>
+        <box size="0.05000 0.02000 0.22500"/>
+      </geometry>
+    </visual>
+  </link>
+  <link name="n_vrightsecondary_link">
+    <collision name="n_vrightsecondary_collision">
+      <origin rpy="0.00000 0.00000 -0.00000" xyz="0.00000 0.00000 -0.12000"/>
+      <geometry>
+        <box size="0.05000 0.02000 0.22500"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <inertia ixx="0.03402" ixy="-0.00000" ixz="0.00000" iyy="0.03542" iyz="0.00000" izz="0.00193"/>
+      <origin rpy="0.00000 0.00000 0.00000" xyz="-0.00000 0.00000 -0.12000"/>
+      <mass value="8.00000"/>
+    </inertial>
+    <visual name="n_vrightsecondary">
+      <origin rpy="0.00000 0.00000 0.00000" xyz="0.00000 0.00000 -0.12000"/>
+      <geometry>
+        <box size="0.05000 0.02000 0.22500"/>
+      </geometry>
+    </visual>
+  </link>
+  <material name="Material.016">
+    <color rgba="0.80000 0.80000 0.80000 1.00000"/>
+  </material>
+</robot>

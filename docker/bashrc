@@ -1,0 +1,12 @@
+# Nihok workspace shell setup, sourced from ~/.bashrc in the container (edit freely: it's in the repo).
+
+source /opt/ros/jazzy/setup.bash
+if [ -f /nihok_ws/install/setup.bash ]; then source /nihok_ws/install/setup.bash; fi
+
+# nb: build the workspace and load the result into this shell
+nb() { (cd /nihok_ws && colcon build --symlink-install "$@") && source /nihok_ws/install/setup.bash; }
+
+# launchers: n_ = Nihok (p_ will be Pauli). Add model:=urdf for the plain URDF (no colours).
+alias nrviz='ros2 launch nihok_description n_rviz.launch.py'
+alias ngazebo='ros2 launch nihok_description n_gazebo.launch.py'
+alias ncombined='ros2 launch nihok_description n_combined.launch.py'

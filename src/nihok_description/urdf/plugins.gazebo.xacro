@@ -42,4 +42,12 @@
         </sensor>
     </gazebo>
 
+    <!-- ........................... JOINT STATES ................................... -->
+    <!-- publishes every joint's position on gz "joint_states"; the bridge passes it to ROS /joint_states -->
+    <gazebo>
+        <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+            <topic>joint_states</topic>
+        </plugin>
+    </gazebo>
+
 </robot>
