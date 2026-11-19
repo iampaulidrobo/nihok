@@ -39,6 +39,19 @@ Each takes `model:=xacro` (default: colours, lidar, IMU, joint states) or `model
 
 Naming: launch files for Nihok start with `n_`; Pauli (the mobile form) will use `p_`.
 
+## After a Blender export
+
+Export from Phobos over `src/nihok_description/urdf/my_robot.urdf`, then rebuild the xacro the launch files load:
+
+```bash
+cd src/nihok_description
+python3 scripts/urdf2xacro.py urdf/my_robot.urdf --out urdf/n_s_my_robot.urdf.xacro
+```
+
+It adds the xacro includes (`*.gazebo.xacro`: materials, lidar, IMU, joint states), drops Blender's placeholder
+material, colours the links from `urdf/colors.txt`, and moves any meshes into `meshes/` as `package://` paths.
+The xacro is overwritten each time, so hand edits go in the `*.gazebo.xacro` files or `colors.txt`.
+
 ## Episodes
 
 See [YT/README.md](YT/README.md).

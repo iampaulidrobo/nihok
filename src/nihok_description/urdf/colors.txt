@@ -1,0 +1,6 @@
+# Link colour rules for scripts/urdf2xacro.py: <link pattern> <material>
+# First matching pattern wins. Materials come from material.gazebo.xacro.
+n_hleft*_link    green     # left arm
+n_hright*_link   green     # right arm
+n_left*_link     blue      # left wheel
+n_right*_link    blue      # right wheel
