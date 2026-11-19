@@ -1,10 +1,15 @@
 # Nihok workspace shell setup, sourced from ~/.bashrc in the container (edit freely: it's in the repo).
 
+# Also works outside the container: `source docker/bashrc` from a native ROS 2 Jazzy install.
+# The workspace is the folder above this file (/nihok_ws in the container).
+NIHOK_WS="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export NIHOK_WS
+
 source /opt/ros/jazzy/setup.bash
-if [ -f /nihok_ws/install/setup.bash ]; then source /nihok_ws/install/setup.bash; fi
+if [ -f "$NIHOK_WS/install/setup.bash" ]; then source "$NIHOK_WS/install/setup.bash"; fi
 
 # nb: build the workspace and load the result into this shell
-nb() { (cd /nihok_ws && colcon build --symlink-install "$@") && source /nihok_ws/install/setup.bash; }
+nb() { (cd "$NIHOK_WS" && colcon build --symlink-install "$@") && source "$NIHOK_WS/install/setup.bash"; }
 
 # launchers: n_ = Nihok (p_ will be Pauli). Add model:=urdf for the plain URDF (no colours).
 alias nrviz='ros2 launch nihok_description n_rviz.launch.py'
