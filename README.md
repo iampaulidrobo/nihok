@@ -18,7 +18,8 @@ nihok_ws/                  this repo is the ROS 2 workspace
 
 ## Run it
 
-You need Docker (and, for a GPU, the NVIDIA Container Toolkit). Everything else is in the container.
+You need Docker. An NVIDIA GPU also needs the NVIDIA Container Toolkit; AMD and Intel GPUs work as they are
+(`run.sh` picks the setup, or set `NIHOK_GPU=nvidia|dri|none`). Everything else is in the container.
 
 ```bash
 cd docker

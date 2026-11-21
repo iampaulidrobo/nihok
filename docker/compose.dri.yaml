@@ -1,0 +1,9 @@
+# AMD or Intel GPU for Gazebo and RViz, through Mesa and /dev/dri (nothing to install on the host).
+# run.sh sets the group ids from this machine, so the container user may open the GPU devices.
+services:
+  nihok:
+    devices:
+      - /dev/dri:/dev/dri
+    group_add:
+      - "${VIDEO_GID:-44}"
+      - "${RENDER_GID:-992}"

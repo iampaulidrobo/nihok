@@ -1,4 +1,6 @@
 # The workspace (this repo) is the folder above, mounted at /nihok_ws.
+# run.sh adds the GPU file that fits this machine: compose.nvidia.yaml (NVIDIA) or compose.dri.yaml (AMD/Intel).
+# Without run.sh: docker compose -f compose.yaml -f compose.dri.yaml up -d
 services:
   nihok:
     build: .
@@ -14,18 +16,16 @@ services:
       - DISPLAY=${DISPLAY:-:0}
       - QT_X11_NO_MITSHM=1
       - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0}
-      # NVIDIA GPU for Gazebo and RViz (on a laptop, render on the NVIDIA card)
-      - NVIDIA_VISIBLE_DEVICES=all
-      - NVIDIA_DRIVER_CAPABILITIES=all
-      - __NV_PRIME_RENDER_OFFLOAD=1
-      - __GLX_VENDOR_LIBRARY_NAME=nvidia
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       - ..:/nihok_ws
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
+      # The container's colcon output lives in volumes, so it never mixes with a native build on the host
+      # (whose build/ and install/ point at host paths). `./run.sh stop` keeps them; `docker volume rm` clears them.
+      - build:/nihok_ws/build
+      - install:/nihok_ws/install
+      - log:/nihok_ws/log
+
+volumes:
+  build:
+  install:
+  log:
