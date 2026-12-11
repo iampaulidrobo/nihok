@@ -15,3 +15,6 @@ log/
 *.movie
 *.wav
 *.mp3
+
+# the channel's own files (scripts, footage, socials) stay on the creator's machine
+YT/

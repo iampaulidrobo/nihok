@@ -5,7 +5,7 @@
   <version>0.0.0</version>
   <description>Nihok, a transformable humanoid robot: URDF/xacro model, Gazebo world, sensor bridge and launch files</description>
   <maintainer email="piyushtailor4@gmail.com">push</maintainer>
-  <license>TODO: License declaration</license>
+  <license>MIT</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 

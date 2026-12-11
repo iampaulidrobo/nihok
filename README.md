@@ -9,7 +9,7 @@ RViz and Gazebo Harmonic.
 
 ```
 nihok_ws/                  this repo is the ROS 2 workspace
-├── YT/                    the channel: season plan, and per episode its script, description and source files
+├── blender/nihok.blend     the Blender model shown in S1E1 (open it with the Phobos add-on)
 ├── docker/                ROS 2 Jazzy + Gazebo Harmonic container, and the shell setup (bashrc)
 ├── design/pauli/          Pauli, the mobile form: pose study, constraints and what the xacro needs
 └── src/
@@ -56,4 +56,14 @@ The xacro is overwritten each time, so hand edits go in the `*.gazebo.xacro` fil
 
 ## Episodes
 
-See [YT/README.md](YT/README.md).
+Each episode of the YouTube series has a git tag with the code as it stood at the end of that episode.
+
+| Episode | Tag | What it covers |
+|---|---|---|
+| S1E1 Meet Nihok | [`s1e1`](https://github.com/iampaulidrobo/nihok/tree/s1e1) | cubes in Blender → links, parenting (TF tree), joints and axes, collision shapes, URDF export with Phobos, RViz, a first look at Gazebo |
+
+To try an episode's code: `git checkout s1e1`, then the steps under "Run it".
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
