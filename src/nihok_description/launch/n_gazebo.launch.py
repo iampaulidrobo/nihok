@@ -17,7 +17,7 @@ import xacro
 PKG = "nihok_description"
 MODELS = {
     "xacro": "n_s_my_robot.urdf.xacro",  # colours, plus the lidar, IMU and joint-state plugins
-    "urdf": "my_robot.urdf",             # the plain Blender export: no colours, no Gazebo plugins
+    "urdf": "my_robot_6ft.urdf",         # plain URDF (the suit fitted to a 6 ft wearer): no colours, no Gazebo plugins
 }
 
 
@@ -51,6 +51,6 @@ def generate_launch_description():
         DeclareLaunchArgument("model", default_value="xacro", choices=list(MODELS),
                               description="xacro (colours and sensors) or urdf (plain Blender export)"),
         DeclareLaunchArgument("world", default_value="my_world.sdf", description="world file in world/"),
-        DeclareLaunchArgument("z", default_value="0.0", description="spawn height in metres"),
+        DeclareLaunchArgument("z", default_value="0.05", description="spawn height of base_footprint (the floor under the feet) in metres: 0.05 drops it 5 cm"),
         OpaqueFunction(function=nodes),
     ])

@@ -36,23 +36,49 @@ Inside the container (`docker/bashrc` sources ROS and the workspace, and adds th
 | `n_combined.launch.py` | `ncombined` | Gazebo and RViz together (RViz shows the lidar scan) |
 
 Each takes `model:=xacro` (default: colours, lidar, IMU, joint states) or `model:=urdf`
-(the plain Blender export: no colours, no Gazebo plugins). The Gazebo ones also take `world:=` and `z:=` (spawn height).
+(the plain Blender export: no colours, no Gazebo plugins). The Gazebo ones also take `world:=` and `z:=`: the spawn
+height of `base_footprint`, the floor under the feet (default 0.05: it drops 5 cm, lands and holds its pose;
+`model:=urdf` has no `base_footprint` and needs `z:=1.28`).
 `nb` builds the workspace and re-sources it.
 
 Naming: launch files for Nihok start with `n_`; Pauli (the mobile form) will use `p_`.
 
 ## After a Blender export
 
-Export from Phobos over `src/nihok_description/urdf/my_robot.urdf`, then rebuild the xacro the launch files load:
+Nihok is a suit you wear. Export from Phobos over `src/nihok_description/urdf/my_robot.urdf`, fit it around the
+wearer (the Blender model is 0.95 m tall, every limb about half of a 6 ft person), then rebuild the xacro the
+launch files load:
 
 ```bash
 cd src/nihok_description
-python3 scripts/urdf2xacro.py urdf/my_robot.urdf --out urdf/n_s_my_robot.urdf.xacro
+python3 scripts/fit_to_wearer.py          # my_robot.urdf -> my_robot_6ft.urdf: a suit for a 1.83 m, 75 kg wearer
+python3 scripts/urdf2xacro.py urdf/my_robot_6ft.urdf --out urdf/n_s_my_robot.urdf.xacro --base-link base_footprint
+python3 scripts/check_urdf.py urdf/n_s_my_robot.urdf.xacro      # should say "no problems found"
 ```
 
-It adds the xacro includes (`*.gazebo.xacro`: materials, lidar, IMU, joint states), drops Blender's placeholder
-material, colours the links from `urdf/colors.txt`, and moves any meshes into `meshes/` as `package://` paths.
-The xacro is overwritten each time, so hand edits go in the `*.gazebo.xacro` files or `colors.txt`.
+`fit_to_wearer.py` keeps every link, joint, axis and limit. It puts each joint on the wearer's joint (human
+segment fractions of the height), makes each link a shell around the wearer's body part (1 cm padding, 2 cm wall,
+4 cm soles, a helmet, a backpack for the battery), and sets the masses: the suit's own (shells, actuators,
+battery: 68 kg) plus the wearer strapped into each link (`--wearer-mass 0` for the empty suit). 1.90 m tall
+outside. [`design/draw_suit.py`](design/draw_suit.py) draws it with the
+wearer inside:
+
+![Nihok as a suit for a 6 ft wearer](design/nihok_suit_6ft.png)
+
+`urdf2xacro.py` adds the xacro includes (`*.gazebo.xacro`: materials, lidar, IMU, joint states, the controllers
+that hold the pose, the castor), drops Blender's placeholder material, colours the links from `urdf/colors.txt`,
+and moves any meshes into `meshes/` as `package://` paths. It fixes every joint from `urdf/joints.txt`: axes along
+x/y/z instead of Blender's diagonals, limits, efforts, velocities and damping, the wheels as continuous joints and
+the castor fixed. `--base-link base_footprint` puts a massless root on the floor under the chest (KDL ignores a
+root link's inertia). The xacro is overwritten each time, so hand edits go in the `*.gazebo.xacro` files,
+`colors.txt` or `joints.txt`.
+
+`check_urdf.py` lists what makes a robot collapse or explode in Gazebo (diagonal axes, effort or velocity 0,
+wheels with limits, locked joints, root-link inertia, impossible or tiny inertias), the total mass and centre of
+mass, and the torque each joint needs to hold the pose it spawns in.
+
+In Gazebo each body joint has a `JointPositionController` (`urdf/control.gazebo.xacro`) holding it at 0, the
+T-pose. Move one: `gz topic -t /nihok/n_neck_joint/cmd_pos -m gz.msgs.Double -p "data: 0.4"`.
 
 ## Episodes
 
@@ -61,8 +87,9 @@ Each episode of the YouTube series has a git tag with the code as it stood at th
 | Episode | Tag | What it covers |
 |---|---|---|
 | S1E1 Meet Nihok | [`s1e1`](https://github.com/iampaulidrobo/nihok/tree/s1e1) | cubes in Blender → links, parenting (TF tree), joints and axes, collision shapes, URDF export with Phobos, RViz, a first look at Gazebo |
+| S1E1.1 Simulation-ready model | [`s1e1.1`](https://github.com/iampaulidrobo/nihok/tree/s1e1.1) | Terminator layout, reading a URDF, URDF Studio, fixing the export (axes, limits, efforts) with joints.txt and urdf2xacro, the package and launch files, mass and inertia (a suit for a 6 ft wearer), collision shapes, joint controllers: it stands in Gazebo |
 
-To try an episode's code: `git checkout s1e1`, then the steps under "Run it".
+To try an episode's code: `git checkout s1e1.1` (or any tag), then the steps under "Run it".
 
 ## Licence
 

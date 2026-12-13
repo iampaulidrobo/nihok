@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="nihok">
+
+  <!-- ........................... BALL CASTOR ................................... -->
+  <!-- The castor is a ball: its joint is fixed (urdf/joints.txt) and its contact has no friction, so lying
+       face down it slides wherever the chest wheels push it. Gazebo merges it into the chest link. -->
+  <gazebo reference="n_castor_link">
+    <mu1>0.0</mu1>
+    <mu2>0.0</mu2>
+  </gazebo>
+
+  <!-- the soles grip -->
+  <gazebo reference="n_vleftmisc_link">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+  </gazebo>
+  <gazebo reference="n_vrightmisc_link">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+  </gazebo>
+
+</robot>

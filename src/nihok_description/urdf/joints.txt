@@ -1,0 +1,25 @@
+# Joint rules for scripts/urdf2xacro.py: <joint pattern> key=value …
+# Applied to the Blender export on every run, so Blender's leftovers (diagonal axes, effort 0, wheels that
+# only turn half a circle) never reach the simulator. First matching pattern wins.
+# Keys: type, axis (x,y,z), lower, upper (rad), effort (N·m), velocity (rad/s), damping, friction.
+#
+# Axes, in the robot's frame (x forward, y left, z up), standing in the T-pose:
+#   neck, head, hips, knees, ankles  pitch about y: + swings the leg back, bends the knee, tips the head down
+#   shoulders, elbows, wrists        about x: + raises the left arm and lowers the right; the right arm mirrors
+# Efforts: what an exoskeleton-class actuator gives, at least twice the torque that holds the pose
+# (scripts/check_urdf.py prints it: shoulder 39 N·m with the arm straight out, elbow 12, wrist 2).
+
+n_neck_joint             axis=0,1,0  lower=-1.60 upper=1.60  effort=40   velocity=2   damping=2
+n_head_joint             axis=0,1,0  lower=-1.00 upper=1.00  effort=20   velocity=2   damping=1
+
+n_v*secondary_joint      axis=0,1,0  lower=-2.00 upper=1.20  effort=250  velocity=3   damping=5    # hips
+n_v*primary_joint        axis=0,1,0  lower=0.00  upper=2.40  effort=250  velocity=3   damping=5    # knees
+n_v*misc_joint           axis=0,1,0  lower=-0.90 upper=1.60  effort=150  velocity=3   damping=3    # ankles
+
+n_h*secondary_joint      axis=1,0,0  lower=-3.14 upper=3.14  effort=100  velocity=3   damping=2    # shoulders
+n_h*primary_joint        axis=1,0,0  lower=-2.60 upper=2.60  effort=40   velocity=3   damping=1    # elbows
+n_h*misc*                axis=1,0,0  lower=-2.60 upper=2.60  effort=10   velocity=3   damping=0.5  # wrists (the right one is exported as n_hrightmisc)
+
+n_*primitive_joint       type=continuous axis=0,1,0  effort=30  velocity=10  damping=0.1           # chest wheels, upper pair
+n_*secondary_joint       type=continuous axis=0,1,0  effort=30  velocity=10  damping=0.1           # chest wheels, lower pair
+n_castor_joint           type=fixed                                                                 # a ball castor: fixed, frictionless (castor.gazebo.xacro)

@@ -11,14 +11,19 @@ What it does, every time you re-export from Blender:
   * adds the xacro namespace and includes urdf/*.gazebo.xacro (materials, sensors, plugins)
   * drops Blender's default materials ("Material", "Material.016") and any material an include already defines
   * colours each link's visuals from urdf/colors.txt (link pattern -> material name)
+  * fixes joints from urdf/joints.txt (joint pattern -> type, axis, limits, effort, velocity, damping):
+    Blender's diagonal axes and effort=0 limits never reach the simulator
+  * with --base-link NAME, adds a massless root link on the floor under the exported root (KDL ignores a
+    root link's inertia, and Nav2 wants a frame on the floor), at the depth of the lowest collision shape
   * rewrites mesh paths (absolute, relative, file://) to package://<pkg>/meshes/... and copies the mesh files
   * warns about moving joints exported with effort=0 / velocity=0 (Gazebo cannot drive them)
 
 The generated xacro is overwritten on each run, so keep hand edits in the included
-*.gazebo.xacro files or in urdf/colors.txt, not in the generated file.
+*.gazebo.xacro files, urdf/colors.txt or urdf/joints.txt, not in the generated file.
 """
 import argparse
 import fnmatch
+import math
 import os
 import re
 import shutil
@@ -61,6 +66,127 @@ def read_colors(path):
                 sys.exit(f"{path}:{n}: expected `<link pattern> <material>`, got {line!r}")
             rules.append((parts[0], parts[1]))
     return rules
+
+
+JOINT_KEYS = {"type", "axis", "lower", "upper", "effort", "velocity", "damping", "friction"}
+
+
+def read_joints(path):
+    """Lines like `n_v*primary_joint  axis=0,1,0  lower=0 upper=2.4  effort=250`. First matching pattern wins."""
+    rules = []
+    if not path or not os.path.exists(path):
+        return rules
+    with open(path) as f:
+        for n, line in enumerate(f, 1):
+            line = line.split("#", 1)[0].strip()
+            if not line:
+                continue
+            pattern, *pairs = line.split()
+            fields = {}
+            for pair in pairs:
+                k, _, v = pair.partition("=")
+                if k not in JOINT_KEYS or not v:
+                    sys.exit(f"{path}:{n}: unknown or empty {pair!r} (keys: {', '.join(sorted(JOINT_KEYS))})")
+                fields[k] = v
+            rules.append((pattern, fields))
+    return rules
+
+
+def fix_joint(joint, fields):
+    """Apply one joints.txt rule to a <joint>; returns a short description of what changed."""
+    changed = []
+    kind = fields.get("type", joint.get("type"))
+    if kind != joint.get("type"):
+        changed.append(f"{joint.get('type')}->{kind}")
+        joint.set("type", kind)
+    if kind == "fixed":
+        for tag in ("axis", "limit", "dynamics"):
+            for el in joint.findall(tag):
+                joint.remove(el)
+        return changed
+    if "axis" in fields:
+        xyz = " ".join(f"{float(v):g}" for v in fields["axis"].split(","))
+        axis = joint.find("axis")
+        if axis is None:
+            axis = ET.SubElement(joint, "axis")
+        old = [float(v) for v in (axis.get("xyz") or "1 0 0").split()]
+        if any(abs(a - float(b)) > 1e-6 for a, b in zip(old, xyz.split())):
+            changed.append(f"axis {axis.get('xyz')} -> {xyz}")
+            axis.set("xyz", xyz)
+    limit = joint.find("limit")
+    if limit is None:
+        limit = ET.SubElement(joint, "limit")
+    for k in ("lower", "upper", "effort", "velocity"):
+        if k in fields:
+            limit.set(k, fields[k])
+    if kind == "continuous":            # a continuous joint has no position limits
+        limit.attrib.pop("lower", None)
+        limit.attrib.pop("upper", None)
+    if "damping" in fields or "friction" in fields:
+        dyn = joint.find("dynamics")
+        if dyn is None:
+            dyn = ET.SubElement(joint, "dynamics")
+        for k in ("damping", "friction"):
+            if k in fields:
+                dyn.set(k, fields[k])
+    return changed
+
+
+def _rpy(r, p, y):
+    cr, sr, cp, sp, cy, sy = math.cos(r), math.sin(r), math.cos(p), math.sin(p), math.cos(y), math.sin(y)
+    return [[cy * cp, cy * sp * sr - sy * cr, cy * sp * cr + sy * sr],
+            [sy * cp, sy * sp * sr + cy * cr, sy * sp * cr - cy * sr],
+            [-sp, cp * sr, cp * cr]]
+
+
+def _origin(el):
+    o = el.find("origin") if el is not None else None
+    xyz = [float(v) for v in (o.get("xyz", "0 0 0") if o is not None else "0 0 0").split()]
+    rpy = [float(v) for v in (o.get("rpy", "0 0 0") if o is not None else "0 0 0").split()]
+    return _rpy(*rpy), xyz
+
+
+def _compose(A, B):
+    (Ra, ta), (Rb, tb) = A, B
+    R = [[sum(Ra[i][k] * Rb[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+    t = [sum(Ra[i][k] * tb[k] for k in range(3)) + ta[i] for i in range(3)]
+    return R, t
+
+
+def lowest_point(robot, root):
+    """Lowest z of any collision shape below the root link, every joint at zero (the pose it spawns in)."""
+    I = ([[1, 0, 0], [0, 1, 0], [0, 0, 1]], [0.0, 0.0, 0.0])
+    frames, todo = {root: I}, [root]
+    by_parent = {}
+    for j in robot.findall("joint"):
+        by_parent.setdefault(j.find("parent").get("link"), []).append(j)
+    while todo:
+        parent = todo.pop()
+        for j in by_parent.get(parent, []):
+            child = j.find("child").get("link")
+            frames[child] = _compose(frames[parent], _origin(j))
+            todo.append(child)
+    low = math.inf
+    for link in robot.findall("link"):
+        if link.get("name") not in frames:
+            continue
+        for col in link.findall("collision"):
+            R, t = _compose(frames[link.get("name")], _origin(col))
+            g = col.find("geometry")
+            shape = g[0] if g is not None and len(g) else None
+            if shape is None:
+                continue
+            if shape.tag == "box":
+                hx, hy, hz = (float(v) / 2 for v in shape.get("size").split())
+                corners = [(sx * hx, sy * hy, sz * hz) for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
+                low = min(low, min(sum(R[2][k] * c[k] for k in range(3)) + t[2] for c in corners))
+            elif shape.tag == "sphere":
+                low = min(low, t[2] - float(shape.get("radius")))
+            elif shape.tag == "cylinder":
+                r, half = float(shape.get("radius")), float(shape.get("length")) / 2
+                az = R[2][2]                       # the cylinder's axis, z component
+                low = min(low, t[2] - abs(az) * half - r * math.sqrt(max(0.0, 1 - az * az)))
+    return 0.0 if low == math.inf else low
 
 
 def materials_defined_in(path):
@@ -175,6 +301,15 @@ def convert(args):
             missing.append(src)
     # Phobos also exports meshes next to the URDF without referencing every LOD; nothing else to do.
 
+    # ---- joints: Blender's leftovers fixed from joints.txt
+    jrules = read_joints(args.joints or os.path.join(urdf_dir, "joints.txt"))
+    fixed_joints = []
+    for joint in robot.findall("joint"):
+        fields = next((f for pat, f in jrules if fnmatch.fnmatchcase(joint.get("name", ""), pat)), None)
+        if fields is not None:
+            changed = fix_joint(joint, fields)
+            fixed_joints.append((joint.get("name"), changed))
+
     # ---- joints Gazebo can't move
     stuck = [j.get("name") for j in robot.findall("joint")
              if j.get("type") in ("revolute", "continuous", "prismatic") and j.find("limit") is not None
@@ -185,14 +320,15 @@ def convert(args):
     root = root_link(robot)
     root_el = next(l for l in robot.findall("link") if l.get("name") == root) if robot.findall("link") else None
     if args.base_link and root != args.base_link:
+        height = -lowest_point(robot, root)
         base = ET.Element("link", name=args.base_link)
         joint = ET.Element("joint", name=f"{args.base_link}_to_{root}", type="fixed")
         ET.SubElement(joint, "parent", link=args.base_link)
         ET.SubElement(joint, "child", link=root)
-        ET.SubElement(joint, "origin", xyz="0 0 0", rpy="0 0 0")
+        ET.SubElement(joint, "origin", xyz=f"0 0 {height:.5f}", rpy="0 0 0")
         robot.insert(0, joint)
         robot.insert(0, base)
-        print(f"  added {args.base_link} -> {root}")
+        print(f"  added {args.base_link} on the floor, {height:.3f} m under {root}")
     elif root_el is not None and root_el.find("inertial") is not None:
         print(f"  ! root link {root} has inertia, which robot_state_publisher ignores; add --base-link base_link")
 
@@ -228,6 +364,15 @@ def convert(args):
         ensure_installed(pkg_dir, ["meshes"])
     for m in missing:
         print(f"  ! mesh not found: {m}")
+    if jrules:
+        print(f"  {len(fixed_joints)} joints set from joints.txt")
+        for name, changed in fixed_joints:
+            if changed:
+                print(f"    {name}: {', '.join(changed)}")
+        unmatched = [j.get("name") for j in robot.findall("joint")
+                     if j.get("type") != "fixed" and not any(fnmatch.fnmatchcase(j.get("name", ""), p) for p, _ in jrules)]
+        if unmatched:
+            print(f"  ! not in joints.txt: {', '.join(unmatched)}")
     if stuck:
         print(f"  ! {len(stuck)} moving joints have effort=0 and velocity=0; set them in Blender to drive them in Gazebo:")
         print(f"    {', '.join(stuck)}")
@@ -380,11 +525,12 @@ def main():
     p.add_argument("--name", help="robot name and output file name (default: <robot name=> in the URDF)")
     p.add_argument("--out", help="xacro to write (default: urdf/<robot name>.urdf.xacro)")
     p.add_argument("--colors", help="link colour rules (default: urdf/colors.txt)")
+    p.add_argument("--joints", help="joint rules (default: urdf/joints.txt)")
     p.add_argument("--include", nargs="*", help="xacro files to include (default: urdf/*.gazebo.xacro)")
     p.add_argument("--no-auto-include", action="store_true", help="include nothing unless --include is given")
     p.add_argument("--keep-blender-materials", action="store_true", help="keep Material / Material.NNN")
     p.add_argument("--no-copy-meshes", action="store_true", help="rewrite mesh paths but don't copy files")
-    p.add_argument("--base-link", metavar="NAME", help="add a massless root link NAME above the exported root")
+    p.add_argument("--base-link", metavar="NAME", help="add a massless root link NAME on the floor under the exported root")
     p.add_argument("--launch", action="store_true", help="also write launch/<robot>.launch.py and rviz/<robot>.rviz")
     p.add_argument("--force", action="store_true", help="with --launch, overwrite existing launch/rviz files")
     convert(p.parse_args())

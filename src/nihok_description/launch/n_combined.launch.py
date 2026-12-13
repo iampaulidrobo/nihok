@@ -22,7 +22,7 @@ def generate_launch_description():
         DeclareLaunchArgument("model", default_value="xacro", choices=["xacro", "urdf"],
                               description="xacro (colours and sensors) or urdf (plain Blender export)"),
         DeclareLaunchArgument("world", default_value="my_world.sdf", description="world file in world/"),
-        DeclareLaunchArgument("z", default_value="0.0", description="spawn height in metres"),
+        DeclareLaunchArgument("z", default_value="0.05", description="spawn height of base_footprint (the floor under the feet) in metres: 0.05 drops it 5 cm"),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(share, "launch", "n_gazebo.launch.py")),
             launch_arguments={k: LaunchConfiguration(k) for k in ("model", "world", "z")}.items()),

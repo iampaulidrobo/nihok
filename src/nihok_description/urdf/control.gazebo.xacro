@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="nihok">
+
+  <!-- ........................... HOLD THE POSE ................................... -->
+  <!-- One gz JointPositionController per body joint: a PID that drives the joint to its target angle
+       (0 = the T-pose it spawns in), never pushing harder than the joint's effort limit.
+       Send a new target:  gz topic -t /nihok/<joint>/cmd_pos -m gz.msgs.Double -p "data: 0.5"
+       (ros2_control replaces this in S2E1.) Gains scale with the effort: stiff legs, soft wrists. -->
+
+  <xacro:macro name="hold" params="joint effort kp:=40 kd:=1">
+    <gazebo>
+      <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+        <joint_name>${joint}</joint_name>
+        <topic>/nihok/${joint}/cmd_pos</topic>
+        <p_gain>${kp * effort}</p_gain>
+        <i_gain>${2 * effort}</i_gain>
+        <d_gain>${kd * effort}</d_gain>
+        <i_max>${0.5 * effort}</i_max>
+        <i_min>${-0.5 * effort}</i_min>
+        <cmd_max>${effort}</cmd_max>
+        <cmd_min>${-effort}</cmd_min>
+        <initial_position>0</initial_position>
+      </plugin>
+    </gazebo>
+  </xacro:macro>
+
+  <!-- efforts match urdf/joints.txt -->
+  <xacro:hold joint="n_neck_joint" effort="40"/>
+  <xacro:hold joint="n_head_joint" effort="20"/>
+
+  <xacro:hold joint="n_vleftsecondary_joint"  effort="250"/>
+  <xacro:hold joint="n_vleftprimary_joint"    effort="250"/>
+  <xacro:hold joint="n_vleftmisc_joint"       effort="150"/>
+  <xacro:hold joint="n_vrightsecondary_joint" effort="250"/>
+  <xacro:hold joint="n_vrightprimary_joint"   effort="250"/>
+  <xacro:hold joint="n_vrightmisc_joint"      effort="150"/>
+
+  <xacro:hold joint="n_hleftsecondary_joint"  effort="100"/>
+  <xacro:hold joint="n_hleftprimary_joint"    effort="40"/>
+  <xacro:hold joint="n_hleftmisc_joint"       effort="10"/>
+  <xacro:hold joint="n_hrightsecondary_joint" effort="100"/>
+  <xacro:hold joint="n_hrightprimary_joint"   effort="40"/>
+  <xacro:hold joint="n_hrightmisc"            effort="10"/>
+
+</robot>

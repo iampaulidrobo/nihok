@@ -15,7 +15,7 @@ import xacro
 PKG = "nihok_description"
 MODELS = {
     "xacro": "n_s_my_robot.urdf.xacro",  # colours, plus the lidar and IMU for Gazebo
-    "urdf": "my_robot.urdf",             # the plain Blender export: Blender's placeholder material only
+    "urdf": "my_robot_6ft.urdf",         # plain URDF (the suit fitted to a 6 ft wearer): placeholder material only
 }
 
 

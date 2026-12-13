@@ -1,6 +1,12 @@
 # Pauli: Nihok's mobile form
 
-How Nihok becomes Pauli, the robot on wheels for Season 2. This is a design study done on the current
+> **Done on the 0.95 m model** (commit d3ae6b2). Nihok is now a suit worn by a 6 ft person (1.90 m outside,
+> `scripts/fit_to_wearer.py`), so the sizes and margins below are for the old model, and Pauli now means the
+> wearer lying face down inside it. The poses are a starting
+> point; `tools/render.py` and `nihok_pose.py` still hard-code the old standing height (0.7125) and wheel contacts
+> (`PRONE_HEIGHT`, `SUPPORT`), so update those before re-running the searches.
+
+How Nihok becomes Pauli, the robot on wheels for Season 2. This is a design study done on the
 `n_s_my_robot.urdf.xacro` (read-only), without editing it. Every number here comes from the scripts in
 [`tools/`](tools), which read the xacro directly.
 

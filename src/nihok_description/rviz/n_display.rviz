@@ -37,7 +37,7 @@ Visualization Manager:
       Color Transformer: Intensity
   Global Options:
     Background Color: 48; 48; 48
-    Fixed Frame: n_chest_link
+    Fixed Frame: base_footprint
     Frame Rate: 30
   Tools:
     - Class: rviz_default_plugins/Interact
