@@ -43,6 +43,28 @@ height of `base_footprint`, the floor under the feet (default 0.05: it drops 5 c
 
 Naming: launch files for Nihok start with `n_`; Pauli (the mobile form) will use `p_`.
 
+### The whole workspace in one window (Terminator)
+
+One command sets up a [Terminator](https://gnome-terminator.org) layout with five tabs, two panes each, and every pane
+already inside the container, printing what it's for:
+
+| Tab | Left pane | Right pane |
+|---|---|---|
+| Build | `nb`: build and re-source | logs, test results |
+| Sim | `ngazebo`: Gazebo + Nihok | `gz topic …/pose/info`: every link's pose |
+| View | `nrviz`: RViz with joint sliders | `ros2 topic …` |
+| Model | `check_urdf.py`, `urdf2xacro.py` after an export | the xacro |
+| Git | `git` | a free shell |
+
+```bash
+sudo apt install terminator
+docker/terminator/install.sh      # adds the "nihok" layout (your Terminator config is backed up first)
+terminator -l nihok
+```
+
+Only the `nihok` layout and profile are written (plus Alt+1 … Alt+5 to jump to a tab, if those keys are free);
+your other layouts and settings stay as they are.
+
 ## After a Blender export
 
 Nihok is a suit you wear. Export from Phobos over `src/nihok_description/urdf/my_robot.urdf`, fit it around the
