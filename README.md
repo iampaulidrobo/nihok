@@ -36,7 +36,7 @@ Inside the container (`docker/bashrc` sources ROS and the workspace, and adds th
 | `n_combined.launch.py` | `ncombined` | Gazebo and RViz together (RViz shows the lidar scan) |
 
 Each takes `model:=xacro` (default: colours, lidar, IMU, joint states) or `model:=urdf`
-(the plain Blender export: no colours, no Gazebo plugins). The Gazebo ones also take `world:=` and `z:=`: the spawn
+(the plain Blender export: no colours, no Gazebo plugins). The Gazebo ones also take `world:=`, `x:=` `y:=` `yaw:=` (where it spawns) and `z:=`: the spawn
 height of `base_footprint`, the floor under the feet (default 0.05: it drops 5 cm, lands and holds its pose;
 `model:=urdf` has no `base_footprint` and needs `z:=1.28`).
 `nb` builds the workspace and re-sources it.
@@ -102,6 +102,20 @@ mass, and the torque each joint needs to hold the pose it spawns in.
 In Gazebo each body joint has a `JointPositionController` (`urdf/control.gazebo.xacro`) holding it at 0, the
 T-pose. Move one: `gz topic -t /nihok/n_neck_joint/cmd_pos -m gz.msgs.Double -p "data: 0.4"`.
 
+## The world
+
+`n_gazebo` opens `world/n_small_world.sdf` (`world:=my_world.sdf` for the empty plane): a 12 × 8 m building with a
+Lab, a Workshop and a Store, a 1.5 m corridor, one loop, a dead end (the Store) and four 1.0 m doorways. It was built
+in the Gazebo GUI and saved with "Save world as", no script: 63 static wall pieces and a few obstacles, all plain
+shapes, nothing downloaded.
+
+- `models/`: the wall pieces, `wall_1m` and `wall_half` (2.5 m high, 0.15 m thick), each with a north-south `_ns` copy
+- `props/`: the obstacles, a 0.6 m box, a pillar (r 0.2 m, 2.5 m high) and a 0.6 m ball
+
+The launch file adds both folders to `GZ_SIM_RESOURCE_PATH`, so they show up in the GUI's Resource Spawner too, and
+spawns Nihok in the corridor by the Lab door, (1, 0.75) (`x:=`, `y:=`, `yaw:=` override it). Everything is static,
+so with Nihok and its sensors it runs at 0.94-0.97 of real time.
+
 ## Episodes
 
 Each episode of the YouTube series has a git tag with the code as it stood at the end of that episode.
@@ -110,8 +124,9 @@ Each episode of the YouTube series has a git tag with the code as it stood at th
 |---|---|---|
 | S1E1 Meet Nihok | [`s1e1`](https://github.com/iampaulidrobo/nihok/tree/s1e1) | cubes in Blender → links, parenting (TF tree), joints and axes, collision shapes, URDF export with Phobos, RViz, a first look at Gazebo |
 | S1E1.1 Simulation-ready model | [`s1e1.1`](https://github.com/iampaulidrobo/nihok/tree/s1e1.1) | Terminator layout, reading a URDF, URDF Studio, fixing the export (axes, limits, efforts) with joints.txt and urdf2xacro, the package and launch files, mass and inertia (a suit for a 6 ft wearer), collision shapes, joint controllers: it stands in Gazebo |
+| S1E1.2 Building a small world | [`s1e1.2`](https://github.com/iampaulidrobo/nihok/tree/s1e1.2) | how a ROS 2 build works, what's in a world file, a floor plan, building it in the Gazebo GUI from wall pieces and plain shapes, Save world as, spawning in the corridor, `/scan` in the walls, the real time factor, the launch file node by node |
 
-To try an episode's code: `git checkout s1e1.1` (or any tag), then the steps under "Run it".
+To try an episode's code: `git checkout s1e1.2` (or any tag), then the steps under "Run it".
 
 ## Licence
 

@@ -1,0 +1,524 @@
+<sdf version='1.10'>
+  <world name='nihok'>
+    <physics name='1ms' type='ignored'>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>1000</real_time_update_rate>
+    </physics>
+    <plugin name='gz::sim::systems::Physics' filename='gz-sim-physics-system'/>
+    <plugin name='gz::sim::systems::UserCommands' filename='gz-sim-user-commands-system'/>
+    <plugin name='gz::sim::systems::SceneBroadcaster' filename='gz-sim-scene-broadcaster-system'/>
+    <plugin name='gz::sim::systems::Contact' filename='gz-sim-contact-system'/>
+    <plugin name='gz::sim::systems::Imu' filename='gz-sim-imu-system'/>
+    <plugin name='gz::sim::systems::Sensors' filename='gz-sim-sensors-system'>
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <gravity>0 0 -9.8000000000000007</gravity>
+    <magnetic_field>5.5644999999999998e-06 2.2875799999999999e-05 -4.2388400000000002e-05</magnetic_field>
+    <atmosphere type='adiabatic'/>
+    <scene>
+      <ambient>0.400000006 0.400000006 0.400000006 1</ambient>
+      <background>0.699999988 0.699999988 0.699999988 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <model name='ground_plane'>
+      <static>true</static>
+      <link name='link'>
+        <collision name='collision'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode/>
+            </friction>
+            <bounce/>
+            <contact/>
+          </surface>
+        </collision>
+        <visual name='visual'>
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.800000012 0.800000012 0.800000012 1</ambient>
+            <diffuse>0.800000012 0.800000012 0.800000012 1</diffuse>
+            <specular>0.800000012 0.800000012 0.800000012 1</specular>
+          </material>
+        </visual>
+        <pose>0 0 0 0 0 0</pose>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>1</mass>
+          <inertia>
+            <ixx>1</ixx>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyy>1</iyy>
+            <iyz>0</iyz>
+            <izz>1</izz>
+          </inertia>
+        </inertial>
+        <enable_wind>false</enable_wind>
+      </link>
+      <pose>0 0 0 0 0 0</pose>
+      <self_collide>false</self_collide>
+    </model>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m</name>
+      <pose>0.50240757495403088 0.0012645514400322355 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_0</name>
+      <pose>1.4969963812772695 0.0012645674580857857 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_1</name>
+      <pose>2.5051737844947506 0.0012647404424424025 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_2</name>
+      <pose>3.4997612591793166 0.0012645847256660403 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_3</name>
+      <pose>4.4943498597576168 0.0012645952309009445 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_4</name>
+      <pose>5.5025268515786188 0.0012647920927846279 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_5</name>
+      <pose>6.4971150593238676 0.0012646201727277706 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_6</name>
+      <pose>7.5049352995016223 0.0012645940919795429 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_7</name>
+      <pose>8.4998807627871908 0.0012645175960575017 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_8</name>
+      <pose>9.4944682799591664 0.0012645940929183475 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_9</name>
+      <pose>10.501931824225061 0.0012646542488545798 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_10</name>
+      <pose>11.49723389738131 0.0012644871116100909 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_11</name>
+      <pose>0.50240757495403088 7.9987366406528633 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_12</name>
+      <pose>1.4969963812772695 7.9987366246348097 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_13</name>
+      <pose>2.5051737844947506 7.9987364516504531 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_14</name>
+      <pose>3.4997612591793166 7.9987366073672295 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_15</name>
+      <pose>4.4943498597576168 7.9987365968619946 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_16</name>
+      <pose>5.5025268515786188 7.9987364000001104 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_17</name>
+      <pose>6.4971150593238676 7.9987365719201673 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_18</name>
+      <pose>7.5049352995016223 7.9987365980009155 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_19</name>
+      <pose>8.4998807627871908 7.998736674496838 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_20</name>
+      <pose>9.4944682799591664 7.9987365979999776 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_21</name>
+      <pose>10.501931824225061 7.9987365378440405 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_22</name>
+      <pose>11.49723389738131 7.998736704981285 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns</name>
+      <pose>-0.0015015498366341973 0.50535313655578618 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_0</name>
+      <pose>-0.0015016088554835605 1.4999413183016808 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_1</name>
+      <pose>-0.0015019805450755541 2.4948863449478615 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_2</name>
+      <pose>-0.0015016817798976234 3.5027066112469916 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_3</name>
+      <pose>-0.0015019122876598345 4.4974731709455238 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_4</name>
+      <pose>-0.0015015133703837336 5.5049361723809946 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_5</name>
+      <pose>-0.0015013792686247029 6.5002383611371197 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_6</name>
+      <pose>-0.0015016805421259605 7.4948263837537832 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_7</name>
+      <pose>12.00078685273526 0.50535330217032781 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_8</name>
+      <pose>12.000787144278517 1.4999412224294204 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_9</name>
+      <pose>12.000786823917473 2.4948864025842195 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_10</name>
+      <pose>12.000786864851388 3.5027066456853801 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_11</name>
+      <pose>12.000787094638625 4.4974731640032282 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_12</name>
+      <pose>12.000787053161387 5.5049362960715742 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_13</name>
+      <pose>12.000786911491517 6.5002381538126386 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_14</name>
+      <pose>12.000786857522046 7.4948264943080787 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_23</name>
+      <pose>0.50240794679285994 1.4999411832838514 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_half</uri>
+      <name>wall_half</name>
+      <pose>1.252013720036965 1.4999412351793309 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_24</name>
+      <pose>2.9958516665140227 1.4999411394969591 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_25</name>
+      <pose>4.0036718410900418 1.4999414189490849 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_26</name>
+      <pose>4.9986167786097013 1.4999413429862649 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_half</uri>
+      <name>wall_half_0</name>
+      <pose>5.7478656451220855 1.4999413134343214 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_27</name>
+      <pose>7.5049353218912831 1.4999413139968301 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_28</name>
+      <pose>8.499880570708104 1.4999412390283688 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_29</name>
+      <pose>9.4944683038025879 1.499941368710362 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m</uri>
+      <name>wall_1m_30</name>
+      <pose>11.497233986174688 1.4999413756057396 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_15</name>
+      <pose>4.9986167248980724 2.0040295842765987 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_16</name>
+      <pose>4.9986166514254426 2.9987965073578287 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_17</name>
+      <pose>4.9986167243304367 3.9937415961018146 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_half_ns</uri>
+      <name>wall_half_ns</name>
+      <pose>4.9986166527871934 4.7560440094215926 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_18</name>
+      <pose>4.9986167451841981 6.500238204762951 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_19</name>
+      <pose>4.9986167622490774 7.4948263930460399 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_20</name>
+      <pose>8.4998806090514307 2.004029824848939 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_21</name>
+      <pose>8.4998805426264479 2.9987964801141089 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_22</name>
+      <pose>8.4998806239244953 3.9937415959968257 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_23</name>
+      <pose>8.4998807794597511 5.0013828297145251 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_24</name>
+      <pose>8.4998807695563556 5.9963281995626208 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_1m_ns</uri>
+      <name>wall_1m_ns_25</name>
+      <pose>8.4998807918968424 7.0041484085511438 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://wall_half_ns</uri>
+      <name>wall_half_ns_0</name>
+      <pose>8.4998806517064889 7.7530406947754216 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://obstacle_box</uri>
+      <name>obstacle_box</name>
+      <pose>0.99344274684372635 7.0041483804676723 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://obstacle_box</uri>
+      <name>obstacle_box_0</name>
+      <pose>3.7969578369804204 7.1979874407660027 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://obstacle_pillar</uri>
+      <name>obstacle_pillar</name>
+      <pose>1.2005144751648889 3.5027066500173571 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://obstacle_pillar</uri>
+      <name>obstacle_pillar_0</name>
+      <pose>7.5954168268316273 7.1979874371061925 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://obstacle_box</uri>
+      <name>obstacle_box_1</name>
+      <pose>7.5954169324742811 2.9987964720426556 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://obstacle_ball</uri>
+      <name>obstacle_ball</name>
+      <pose>10.244074467500724 5.0013828186693798 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://obstacle_box</uri>
+      <name>obstacle_box_2</name>
+      <pose>11.200037819614757 7.1979876601642268 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://obstacle_pillar</uri>
+      <name>obstacle_pillar_1</name>
+      <pose>9.4043432601384396 7.1979873900453146 0 0 0 0</pose>
+    </include>
+    <light name='sun' type='directional'>
+      <pose>0 0 10 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <intensity>1</intensity>
+      <direction>-0.5 0.10000000000000001 -0.90000000000000002</direction>
+      <diffuse>0.800000012 0.800000012 0.800000012 1</diffuse>
+      <specular>0.200000003 0.200000003 0.200000003 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <linear>0.01</linear>
+        <constant>0.90000000000000002</constant>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+    <light name='pointlight' type='point'>
+      <pose>2.5051735875653538 4.7560440016964121 2 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <intensity>1</intensity>
+      <direction>0 0 -1</direction>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.5 0.5 0.5 1</specular>
+      <attenuation>
+        <range>4</range>
+        <linear>0.5</linear>
+        <constant>0.20000000000000001</constant>
+        <quadratic>0.01</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+    <light name='pointlight_0' type='point'>
+      <pose>6.7556858991356874 4.7560440055903888 2 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <intensity>1</intensity>
+      <direction>0 0 -1</direction>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.5 0.5 0.5 1</specular>
+      <attenuation>
+        <range>4</range>
+        <linear>0.5</linear>
+        <constant>0.20000000000000001</constant>
+        <quadratic>0.01</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+    <light name='pointlight_1' type='point'>
+      <pose>10.244074429727799 4.7560440124034873 2 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <intensity>1</intensity>
+      <direction>0 0 -1</direction>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.5 0.5 0.5 1</specular>
+      <attenuation>
+        <range>4</range>
+        <linear>0.5</linear>
+        <constant>0.20000000000000001</constant>
+        <quadratic>0.01</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+    <light name='pointlight_2' type='point'>
+      <pose>6.0057231411213481 0.75069206484392836 2 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <intensity>1</intensity>
+      <direction>0 0 -1</direction>
+      <diffuse>0.5 0.5 0.5 1</diffuse>
+      <specular>0.5 0.5 0.5 1</specular>
+      <attenuation>
+        <range>4</range>
+        <linear>0.5</linear>
+        <constant>0.20000000000000001</constant>
+        <quadratic>0.01</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+  </world>
+</sdf>

@@ -4,3 +4,5 @@ n_hleft*_link    green     # left arm
 n_hright*_link   green     # right arm
 n_left*_link     blue      # left wheel
 n_right*_link    blue      # right wheel
+n_head_link      orange    # the head (STYLE.md: grey body, green arms, orange head, blue wheels)
+n_*_link         aluminium # everything else: the grey body

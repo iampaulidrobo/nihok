@@ -4,7 +4,10 @@
     <!-- ........................... SENSOR PLUGIN ................................... -->
 
   <gazebo reference="n_vrightsecondary_link">
-  <sensor name='gpu_lidar' type='gpu_lidar'>"
+  <sensor name='gpu_lidar' type='gpu_lidar'>
+    <!-- gz_frame_id: the frame ROS sees in /scan. Without it Gazebo writes nihok::n_vrightsecondary_link::gpu_lidar,
+         a frame TF doesn't have, and RViz drops every scan. -->
+    <gz_frame_id>n_vrightsecondary_link</gz_frame_id>
     <pose relative_to='n_vrightsecondary_link'>0 0 0 0 0 0</pose>
     <topic>scan</topic>
     <update_rate>10</update_rate>
@@ -35,6 +38,7 @@
 </gazebo>
     <gazebo reference="n_vrightsecondary_link">
         <sensor name="imu_sensor" type="imu">
+            <gz_frame_id>n_vrightsecondary_link</gz_frame_id>
             <always_on>1</always_on>
             <update_rate>1</update_rate>
             <visualize>true</visualize>

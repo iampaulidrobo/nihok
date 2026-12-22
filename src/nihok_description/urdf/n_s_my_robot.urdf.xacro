@@ -178,6 +178,7 @@
       <geometry>
         <sphere radius="0.04000" />
       </geometry>
+      <material name="aluminium" />
     </visual>
   </link>
   <link name="n_chest_link">
@@ -197,6 +198,7 @@
       <geometry>
         <box size="0.41000 0.42000 0.56704" />
       </geometry>
+      <material name="aluminium" />
     </visual>
   </link>
   <link name="n_head_link">
@@ -216,6 +218,7 @@
       <geometry>
         <box size="0.26000 0.22000 0.26790" />
       </geometry>
+      <material name="orange" />
     </visual>
   </link>
   <link name="n_hleftmisc_link">
@@ -395,6 +398,7 @@
       <geometry>
         <box size="0.19000 0.19000 0.09516" />
       </geometry>
+      <material name="aluminium" />
     </visual>
   </link>
   <link name="n_rightprimitive_link">
@@ -454,6 +458,7 @@
       <geometry>
         <box size="0.33816 0.16000 0.11137" />
       </geometry>
+      <material name="aluminium" />
     </visual>
   </link>
   <link name="n_vleftprimary_link">
@@ -473,6 +478,7 @@
       <geometry>
         <box size="0.18000 0.17000 0.45018" />
       </geometry>
+      <material name="aluminium" />
     </visual>
   </link>
   <link name="n_vleftsecondary_link">
@@ -492,6 +498,7 @@
       <geometry>
         <box size="0.23000 0.19000 0.44835" />
       </geometry>
+      <material name="aluminium" />
     </visual>
   </link>
   <link name="n_vrightmisc_link">
@@ -511,6 +518,7 @@
       <geometry>
         <box size="0.33816 0.16000 0.11137" />
       </geometry>
+      <material name="aluminium" />
     </visual>
   </link>
   <link name="n_vrightprimary_link">
@@ -530,6 +538,7 @@
       <geometry>
         <box size="0.18000 0.17000 0.45018" />
       </geometry>
+      <material name="aluminium" />
     </visual>
   </link>
   <link name="n_vrightsecondary_link">
@@ -549,6 +558,7 @@
       <geometry>
         <box size="0.23000 0.19000 0.44835" />
       </geometry>
+      <material name="aluminium" />
     </visual>
   </link>
 </robot>

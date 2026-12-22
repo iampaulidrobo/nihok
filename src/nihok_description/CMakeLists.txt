@@ -14,7 +14,7 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(robot_state_publisher REQUIRED)
 install(
-  DIRECTORY urdf param world rviz
+  DIRECTORY urdf param world models props rviz scripts
   DESTINATION share/${PROJECT_NAME}
 )
 
