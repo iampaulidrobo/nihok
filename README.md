@@ -116,6 +116,28 @@ The launch file adds both folders to `GZ_SIM_RESOURCE_PATH`, so they show up in 
 spawns Nihok in the corridor by the Lab door, (1, 0.75) (`x:=`, `y:=`, `yaw:=` override it). Everything is static,
 so with Nihok and its sensors it runs at 0.94-0.97 of real time.
 
+### Nihok's home in a real neighbourhood, from OpenStreetMap
+
+`world/n_handewadi.sdf` is about 1.2 × 1.2 km of Handewadi, Pune: 178 buildings and 103 roads from an OpenStreetMap
+export, made by `scripts/osm_to_world.py` (plain Python, no dependencies), with the small world's building above
+standing on an empty plot at (0, 0): Nihok's home.
+
+    ngazebo world:=n_handewadi.sdf                     # Nihok at home, in the corridor (1, 0.75)
+    ncombined world:=n_handewadi.sdf x:=-44 y:=35      # outside: /scan finds a neighbour's wall in RViz
+
+The script projects latitude and longitude to metres around `--origin`, extrudes every building (its `height`, else
+`building:levels` × 3 m, else two floors), lays roads as flat strips by their `highway=` width, clips everything to
+the buildings plus 60 m, and writes OBJ meshes with normals: one visual mesh and one collision box per building.
+`--home world/n_small_world.sdf` copies that world's wall pieces, obstacles and lights in at their own poses.
+`--naive` writes a version with one model and mesh collision per building, to compare. With Nihok at home: boxes
+0.77-0.85, meshes 0.71-0.75 of real time; outside, 1.00. Your own street:
+
+    curl -o src/nihok_description/world/my_street.osm "https://api.openstreetmap.org/api/0.6/map?bbox=<left>,<bottom>,<right>,<top>"
+    python3 src/nihok_description/scripts/osm_to_world.py src/nihok_description/world/my_street.osm --origin <lat>,<lon>
+
+Map data © OpenStreetMap contributors, available under the Open Database Licence (ODbL 1.0):
+https://www.openstreetmap.org/copyright (also in `world/handewadi/README.md`).
+
 ## Episodes
 
 Each episode of the YouTube series has a git tag with the code as it stood at the end of that episode.
@@ -125,8 +147,9 @@ Each episode of the YouTube series has a git tag with the code as it stood at th
 | S1E1 Meet Nihok | [`s1e1`](https://github.com/iampaulidrobo/nihok/tree/s1e1) | cubes in Blender → links, parenting (TF tree), joints and axes, collision shapes, URDF export with Phobos, RViz, a first look at Gazebo |
 | S1E1.1 Simulation-ready model | [`s1e1.1`](https://github.com/iampaulidrobo/nihok/tree/s1e1.1) | Terminator layout, reading a URDF, URDF Studio, fixing the export (axes, limits, efforts) with joints.txt and urdf2xacro, the package and launch files, mass and inertia (a suit for a 6 ft wearer), collision shapes, joint controllers: it stands in Gazebo |
 | S1E1.2 Building a small world | [`s1e1.2`](https://github.com/iampaulidrobo/nihok/tree/s1e1.2) | how a ROS 2 build works, what's in a world file, a floor plan, building it in the Gazebo GUI from wall pieces and plain shapes, Save world as, spawning in the corridor, `/scan` in the walls, the real time factor, the launch file node by node |
+| S1E1.3 A real city from OpenStreetMap | [`s1e1.3`](https://github.com/iampaulidrobo/nihok/tree/s1e1.3) | how OpenStreetMap stores a place (nodes, ways, relations, tags), exporting an area, `osm_to_world.py`: projection, heights, roads, clipping, the world file and collision boxes, Nihok's home placed in the neighbourhood (`--home`, the spawn table), a crash from meshes without normals, boxes vs meshes, `/scan` outside, the launch file with RViz |
 
-To try an episode's code: `git checkout s1e1.2` (or any tag), then the steps under "Run it".
+To try an episode's code: `git checkout s1e1.3` (or any tag), then the steps under "Run it".
 
 ## Licence
 

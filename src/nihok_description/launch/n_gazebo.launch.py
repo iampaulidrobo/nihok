@@ -22,7 +22,8 @@ MODELS = {
     "xacro": "n_s_my_robot.urdf.xacro",  # colours, plus the lidar, IMU and joint-state plugins
     "urdf": "my_robot_6ft.urdf",         # plain URDF (the suit fitted to a 6 ft wearer): no colours, no Gazebo plugins
 }
-SPAWN = {"n_small_world.sdf": (1.0, 0.75)}  # x, y in metres: the corridor, by the Lab door; other worlds: the origin
+SPAWN = {"n_small_world.sdf": (1.0, 0.75),   # x, y in metres: the corridor, by the Lab door; other worlds: the origin
+         "n_handewadi.sdf": (1.0, 0.75), "n_handewadi_naive.sdf": (1.0, 0.75)}  # the home stands at (0, 0)
 
 
 def robot_description(model):
