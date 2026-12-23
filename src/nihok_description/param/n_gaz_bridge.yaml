@@ -40,11 +40,19 @@
   gz_type_name: "gz.msgs.IMU"
   direction: GZ_TO_ROS
 
-# gz topic published by Sensors plugin
+# gz topic published by Sensors plugin: the 2D LiDAR (lidar:=2d or both), urdf/lidar.gazebo.xacro
 - ros_topic_name: "scan"
   gz_topic_name: "scan"
   ros_type_name: "sensor_msgs/msg/LaserScan"
   gz_type_name: "gz.msgs.LaserScan"
+  direction: GZ_TO_ROS
+
+# gz topic published by Sensors plugin: the 3D LiDAR's point cloud (lidar:=3d or both).
+# Gazebo puts it on <topic>/points; ROS gets it as /points
+- ros_topic_name: "points"
+  gz_topic_name: "lidar/points"
+  ros_type_name: "sensor_msgs/msg/PointCloud2"
+  gz_type_name: "gz.msgs.PointCloudPacked"
   direction: GZ_TO_ROS
 
 # gz topic published by Sensors plugin (Camera)

@@ -1,0 +1,119 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="nihok">
+
+  <!-- ........................... LIDAR ................................... -->
+  <!-- Until S1E1.4 the LiDAR sat on the right thigh (n_vrightsecondary_link): every step tipped the scan into the
+       floor or the sky. Now it sits on the crown, the top of the head (Sahasrara, the crown chakra, in Nihok's
+       sensor map), on its own link; control.gazebo.xacro holds the head level (n_neck_joint and n_head_joint at 0).
+       Pick the sensor when launching:  lidar:=2d (default) | 3d | both
+         2d    one plane, 640 samples over ±80°, 0.08–10 m, 10 Hz           → gz "scan"         → ROS /scan
+         3d    16 channels × 1024 samples, ±15° × 360°, 0.3–30 m, 10 Hz      → gz "lidar/points" → ROS /points
+         both  the two together (to compare their cost)                       -->
+  <xacro:arg name="lidar" default="2d"/>
+  <xacro:property name="lidar" value="$(arg lidar)"/>
+
+  <!-- the mount: a small puck resting on the crown. The head box is 0.268 m tall, the puck 0.05 m:
+       its centre at 0.268 + 0.025 = 0.293 m above the head link -->
+  <link name="n_lidar_link">
+    <visual name="n_lidar">
+      <geometry><cylinder radius="0.04" length="0.05"/></geometry>
+      <material name="lidar_black"><color rgba="0.05 0.05 0.05 1"/></material>
+    </visual>
+    <inertial>
+      <mass value="0.2"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.00016"/>
+    </inertial>
+  </link>
+  <joint name="n_lidar_joint" type="fixed">
+    <parent link="n_head_link"/>
+    <child link="n_lidar_link"/>
+    <origin xyz="0 0 0.293" rpy="0 0 0"/>
+  </joint>
+  <gazebo reference="n_lidar_link">
+    <visual><material><diffuse>0.05 0.05 0.05 1</diffuse><ambient>0.05 0.05 0.05 1</ambient></material></visual>
+  </gazebo>
+
+  <!-- 2D: one plane. The sensor sits just above the puck so it never sees its own housing. -->
+  <xacro:if value="${lidar in ('2d', 'both')}">
+  <gazebo reference="n_lidar_link">
+    <sensor name="lidar_2d" type="gpu_lidar">
+      <!-- gz_frame_id: the frame ROS sees in /scan (see S1E1.2: without it TF has no such frame) -->
+      <gz_frame_id>n_lidar_link</gz_frame_id>
+      <pose relative_to="n_lidar_link">0 0 0.04 0 0 0</pose>
+      <topic>scan</topic>
+      <update_rate>10</update_rate>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>640</samples>
+            <resolution>1</resolution>
+            <min_angle>-1.396263</min_angle>   <!-- -80° -->
+            <max_angle>1.396263</max_angle>    <!-- +80°: 160° / 639 gaps = one ray every 0.25° -->
+          </horizontal>
+          <vertical>
+            <samples>1</samples>
+            <resolution>1</resolution>
+            <min_angle>0</min_angle>
+            <max_angle>0</max_angle>
+          </vertical>
+        </scan>
+        <range>
+          <min>0.08</min>
+          <max>10.0</max>
+          <resolution>0.01</resolution>
+        </range>
+        <!-- a real LiDAR is never exact: ±1 cm (1 sigma) on every range -->
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.01</stddev>
+        </noise>
+      </lidar>
+      <always_on>1</always_on>
+      <visualize>true</visualize>
+    </sensor>
+  </gazebo>
+  </xacro:if>
+
+  <!-- 3D: sixteen planes from -15° to +15°, all the way round. Gazebo publishes the LaserScan on <topic> and the
+       point cloud on <topic>/points; the bridge passes only the cloud on, as /points. -->
+  <xacro:if value="${lidar in ('3d', 'both')}">
+  <gazebo reference="n_lidar_link">
+    <sensor name="lidar_3d" type="gpu_lidar">
+      <gz_frame_id>n_lidar_link</gz_frame_id>
+      <pose relative_to="n_lidar_link">0 0 0.04 0 0 0</pose>
+      <topic>lidar</topic>
+      <update_rate>10</update_rate>
+      <lidar>
+        <scan>
+          <horizontal>
+            <samples>1024</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.141593</min_angle>
+            <max_angle>3.141593</max_angle>
+          </horizontal>
+          <vertical>
+            <samples>16</samples>
+            <resolution>1</resolution>
+            <min_angle>-0.261799</min_angle>   <!-- -15° -->
+            <max_angle>0.261799</max_angle>    <!-- +15°: one channel every 2° -->
+          </vertical>
+        </scan>
+        <range>
+          <min>0.3</min>
+          <max>30.0</max>
+          <resolution>0.01</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.01</stddev>
+        </noise>
+      </lidar>
+      <always_on>1</always_on>
+      <visualize>false</visualize>
+    </sensor>
+  </gazebo>
+  </xacro:if>
+
+</robot>

@@ -32,7 +32,7 @@ Inside the container (`docker/bashrc` sources ROS and the workspace, and adds th
 | Launch file | Short name | What opens |
 |---|---|---|
 | `n_rviz.launch.py` | `nrviz` | RViz only, with sliders to move every joint |
-| `n_gazebo.launch.py` | `ngazebo` | Gazebo only: world, robot, lidar/IMU/joint-state bridge |
+| `n_gazebo.launch.py` | `ngazebo` | Gazebo only: world, robot, lidar/IMU/joint-state bridge (`lidar:=2d\|3d\|both`) |
 | `n_combined.launch.py` | `ncombined` | Gazebo and RViz together (RViz shows the lidar scan) |
 
 Each takes `model:=xacro` (default: colours, lidar, IMU, joint states) or `model:=urdf`
@@ -138,6 +138,34 @@ the buildings plus 60 m, and writes OBJ meshes with normals: one visual mesh and
 Map data © OpenStreetMap contributors, available under the Open Database Licence (ODbL 1.0):
 https://www.openstreetmap.org/copyright (also in `world/handewadi/README.md`).
 
+## Sensors: Nihok's chakra map
+
+Each sensor sits on the chakra that suits it: the LiDAR on the crown (Sahasrara, S1E1.4), the cameras in the eyes
+(Ajna, S1E1.5), the IMU at the navel (Manipura, near the centre of mass, S1E1.6).
+
+### LiDAR on the crown
+
+`urdf/lidar.gazebo.xacro` puts `n_lidar_link`, a 5 cm puck, on top of the head (0.293 m above the head link), where
+no ray lands on Nihok's own body (on the right thigh, a quarter of them did). Pick the sensor when launching:
+
+    ngazebo lidar:=2d       # default: one plane, 640 rays over ±80°, 0.08-10 m, 10 Hz      → /scan  (LaserScan)
+    ngazebo lidar:=3d       # 16 rings × 1024 rays, ±15° × 360°, 0.3-30 m, 10 Hz          → /points (PointCloud2)
+    ncombined lidar:=both   # the two together, in RViz
+
+Both have 1 cm of gaussian noise. A `/points` cloud is 16 × 1024 points of 32 bytes (x, y, z, intensity, ring):
+0.5 MB, ten times a second.
+
+What arrives on `/points` (`ros2 topic echo --once --no-arr /points`):
+
+| Field | Value | Meaning |
+|---|---|---|
+| `header.stamp`, `header.frame_id` | sim time, `n_lidar_link` | when the sweep was taken, and the frame the points are in |
+| `height` × `width` | 16 × 1024 | an organised cloud: one row per ring (laser), one column per direction around |
+| `fields` | x, y, z, intensity (float32 at 0, 4, 8, 16), ring (uint16 at 24) | what each point holds, and where in its bytes |
+| `point_step`, `row_step` | 32, 32,768 bytes | one point, one ring (the gaps are padding) |
+| `data` | 524,288 bytes | the points themselves |
+| `is_dense` | false | rays that hit nothing are stored as ±inf, so not every point is real |
+
 ## Episodes
 
 Each episode of the YouTube series has a git tag with the code as it stood at the end of that episode.
@@ -148,8 +176,9 @@ Each episode of the YouTube series has a git tag with the code as it stood at th
 | S1E1.1 Simulation-ready model | [`s1e1.1`](https://github.com/iampaulidrobo/nihok/tree/s1e1.1) | Terminator layout, reading a URDF, URDF Studio, fixing the export (axes, limits, efforts) with joints.txt and urdf2xacro, the package and launch files, mass and inertia (a suit for a 6 ft wearer), collision shapes, joint controllers: it stands in Gazebo |
 | S1E1.2 Building a small world | [`s1e1.2`](https://github.com/iampaulidrobo/nihok/tree/s1e1.2) | how a ROS 2 build works, what's in a world file, a floor plan, building it in the Gazebo GUI from wall pieces and plain shapes, Save world as, spawning in the corridor, `/scan` in the walls, the real time factor, the launch file node by node |
 | S1E1.3 A real city from OpenStreetMap | [`s1e1.3`](https://github.com/iampaulidrobo/nihok/tree/s1e1.3) | how OpenStreetMap stores a place (nodes, ways, relations, tags), exporting an area, `osm_to_world.py`: projection, heights, roads, clipping, the world file and collision boxes, Nihok's home placed in the neighbourhood (`--home`, the spawn table), a crash from meshes without normals, boxes vs meshes, `/scan` outside, the launch file with RViz |
+| S1E1.4 LiDAR | [`s1e1.4`](https://github.com/iampaulidrobo/nihok/tree/s1e1.4) | Nihok's chakra map, time of flight, inside a LiDAR, azimuth and elevation, 2D vs 3D, the LiDAR on the crown (`lidar:=2d\|3d\|both`, noise), LaserScan and PointCloud2 field by field, why a KD-tree, scan matching (ICP) |
 
-To try an episode's code: `git checkout s1e1.3` (or any tag), then the steps under "Run it".
+To try an episode's code: `git checkout s1e1.4` (or any tag), then the steps under "Run it".
 
 ## Licence
 

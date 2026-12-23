@@ -2,40 +2,9 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="nihok">
 
     <!-- ........................... SENSOR PLUGIN ................................... -->
+    <!-- The LiDAR moved to urdf/lidar.gazebo.xacro in S1E1.4 (on the head; lidar:=2d|3d|both).
+         The IMU stays on the right thigh until S1E1.6. -->
 
-  <gazebo reference="n_vrightsecondary_link">
-  <sensor name='gpu_lidar' type='gpu_lidar'>
-    <!-- gz_frame_id: the frame ROS sees in /scan. Without it Gazebo writes nihok::n_vrightsecondary_link::gpu_lidar,
-         a frame TF doesn't have, and RViz drops every scan. -->
-    <gz_frame_id>n_vrightsecondary_link</gz_frame_id>
-    <pose relative_to='n_vrightsecondary_link'>0 0 0 0 0 0</pose>
-    <topic>scan</topic>
-    <update_rate>10</update_rate>
-    <ray>
-        <scan>
-            <horizontal>
-                <samples>640</samples>
-                <resolution>1</resolution>
-                <min_angle>-1.396263</min_angle>
-                <max_angle>1.396263</max_angle>
-            </horizontal>
-            <vertical>
-                <samples>1</samples>
-                <resolution>0.01</resolution>
-                <min_angle>0</min_angle>
-                <max_angle>0</max_angle>
-            </vertical>
-        </scan>
-        <range>
-            <min>0.08</min>
-            <max>10.0</max>
-            <resolution>0.01</resolution>
-        </range>
-    </ray>
-    <always_on>1</always_on>
-    <visualize>true</visualize>
-</sensor>
-</gazebo>
     <gazebo reference="n_vrightsecondary_link">
         <sensor name="imu_sensor" type="imu">
             <gz_frame_id>n_vrightsecondary_link</gz_frame_id>

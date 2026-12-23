@@ -5,6 +5,7 @@
     ros2 launch nihok_description n_gazebo.launch.py z:=0.5        # spawn higher up
     ros2 launch nihok_description n_gazebo.launch.py world:=my_world.sdf   # the empty plane
     ros2 launch nihok_description n_gazebo.launch.py x:=5 y:=2     # somewhere else (default: the world's spawn point)
+    ros2 launch nihok_description n_gazebo.launch.py lidar:=3d     # the 16-channel LiDAR: /points instead of /scan
 """
 import os
 
@@ -26,16 +27,23 @@ SPAWN = {"n_small_world.sdf": (1.0, 0.75),   # x, y in metres: the corridor, by 
          "n_handewadi.sdf": (1.0, 0.75), "n_handewadi_naive.sdf": (1.0, 0.75)}  # the home stands at (0, 0)
 
 
-def robot_description(model):
+LIDARS = ("2d", "3d", "both")
+
+
+def robot_description(model, lidar="2d"):
+    """The robot as URDF text. lidar picks the sensor in urdf/lidar.gazebo.xacro (a xacro argument)."""
     if model not in MODELS:
         raise ValueError(f"model:={model} is not one of {', '.join(MODELS)}")
     path = os.path.join(get_package_share_directory(PKG), "urdf", MODELS[model])
-    return xacro.process_file(path).toxml() if model == "xacro" else open(path).read()
+    if model == "xacro":
+        return xacro.process_file(path, mappings={"lidar": lidar}).toxml()
+    return open(path).read()
 
 
 def nodes(context):
     share = get_package_share_directory(PKG)
-    description = robot_description(LaunchConfiguration("model").perform(context))
+    description = robot_description(LaunchConfiguration("model").perform(context),
+                                    LaunchConfiguration("lidar").perform(context))
     name = LaunchConfiguration("world").perform(context)
     world = os.path.join(share, "world", name)
     nx, ny = SPAWN.get(name, (0.0, 0.0))
@@ -63,6 +71,8 @@ def generate_launch_description():
         AppendEnvironmentVariable("GZ_SIM_RESOURCE_PATH", os.path.join(share, "props")),   # the obstacles
         DeclareLaunchArgument("model", default_value="xacro", choices=list(MODELS),
                               description="xacro (colours and sensors) or urdf (plain Blender export)"),
+        DeclareLaunchArgument("lidar", default_value="2d", choices=list(LIDARS),
+                              description="2d: one plane -> /scan; 3d: 16 channels -> /points; both: the two"),
         DeclareLaunchArgument("world", default_value="n_small_world.sdf", description="world file in world/ (my_world.sdf: the empty plane)"),
         DeclareLaunchArgument("x", default_value="", description="spawn x in metres (default: the world's spawn point, else 0)"),
         DeclareLaunchArgument("y", default_value="", description="spawn y in metres (default: the world's spawn point, else 0)"),
