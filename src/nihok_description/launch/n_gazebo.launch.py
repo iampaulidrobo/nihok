@@ -22,7 +22,8 @@ MODELS = {
     "xacro": "n_s_my_robot.urdf.xacro",  # colours, plus the lidar, IMU and joint-state plugins
     "urdf": "my_robot_6ft.urdf",         # plain URDF (the suit fitted to a 6 ft wearer): no colours, no Gazebo plugins
 }
-SPAWN = {"n_small_world.sdf": (1.0, 0.75)}  # x, y in metres: the corridor, by the Lab door; other worlds: the origin
+SPAWN = {"n_small_world.sdf": (1.5, 0.75, 1.5708)}  # x, y in metres, yaw in radians: in the corridor, facing the
+                                                    # Lab door (arms along the corridor); other worlds: the origin
 
 
 def robot_description(model):
@@ -37,9 +38,10 @@ def nodes(context):
     description = robot_description(LaunchConfiguration("model").perform(context))
     name = LaunchConfiguration("world").perform(context)
     world = os.path.join(share, "world", name)
-    nx, ny = SPAWN.get(name, (0.0, 0.0))
+    nx, ny, nyaw = SPAWN.get(name, (0.0, 0.0, 0.0))
     x = LaunchConfiguration("x").perform(context) or str(nx)
     y = LaunchConfiguration("y").perform(context) or str(ny)
+    yaw = LaunchConfiguration("yaw").perform(context) or str(nyaw)
     gz_sim = os.path.join(get_package_share_directory("ros_gz_sim"), "launch", "gz_sim.launch.py")
     return [
         IncludeLaunchDescription(PythonLaunchDescriptionSource(gz_sim),
@@ -49,7 +51,7 @@ def nodes(context):
         Node(package="ros_gz_sim", executable="create", output="screen",
              arguments=["-name", "nihok", "-topic", "robot_description", "-x", x, "-y", y,
                         "-z", LaunchConfiguration("z").perform(context),
-                        "-Y", LaunchConfiguration("yaw").perform(context)]),
+                        "-Y", yaw]),
         Node(package="ros_gz_bridge", executable="parameter_bridge", output="screen",
              parameters=[{"config_file": os.path.join(share, "param", "n_gaz_bridge.yaml")}]),
     ]
@@ -65,7 +67,7 @@ def generate_launch_description():
         DeclareLaunchArgument("world", default_value="n_small_world.sdf", description="world file in world/ (my_world.sdf: the empty plane)"),
         DeclareLaunchArgument("x", default_value="", description="spawn x in metres (default: the world's spawn point, else 0)"),
         DeclareLaunchArgument("y", default_value="", description="spawn y in metres (default: the world's spawn point, else 0)"),
-        DeclareLaunchArgument("yaw", default_value="0.0", description="spawn heading in radians"),
+        DeclareLaunchArgument("yaw", default_value="", description="spawn heading in radians (default: the world's spawn heading, else 0)"),
         DeclareLaunchArgument("z", default_value="0.05", description="spawn height of base_footprint (the floor under the feet) in metres: 0.05 drops it 5 cm"),
         OpaqueFunction(function=nodes),
     ])

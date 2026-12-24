@@ -24,7 +24,7 @@ def generate_launch_description():
         DeclareLaunchArgument("world", default_value="n_small_world.sdf", description="world file in world/ (my_world.sdf: the empty plane)"),
         DeclareLaunchArgument("x", default_value="", description="spawn x (default: the world's spawn point)"),
         DeclareLaunchArgument("y", default_value="", description="spawn y (default: the world's spawn point)"),
-        DeclareLaunchArgument("yaw", default_value="0.0", description="spawn heading in radians"),
+        DeclareLaunchArgument("yaw", default_value="", description="spawn heading in radians (default: the world's spawn heading)"),
         DeclareLaunchArgument("z", default_value="0.05", description="spawn height of base_footprint (the floor under the feet) in metres: 0.05 drops it 5 cm"),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(share, "launch", "n_gazebo.launch.py")),
