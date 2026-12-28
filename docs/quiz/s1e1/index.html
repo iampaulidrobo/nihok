@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Think like a roboticist: From Notebook Sketch to Robot | Building Nihok, S1E1</title>
+<style>
+:root{--bg:#070b14;--card:#0e1524;--line:#1e2a40;--text:#FFF4DC;--dim:#b9ae98;--amber:#f5a623;--ok:#3ecf8e;--bad:#ff6b6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 40px}
+header h1{font-size:1.45rem;margin:0 0 4px}
+header .sub{color:var(--dim);margin:0 0 12px}
+header a{color:var(--amber)}
+.links a{display:inline-block;margin:0 14px 6px 0;text-decoration:none;border:1px solid var(--amber);border-radius:6px;padding:4px 10px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2}
+.chip{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;font-size:.9rem}
+.chip.on{background:var(--amber);color:#070b14;border-color:var(--amber)}
+.score{margin-left:auto;color:var(--amber);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:0 0 14px}
+.meta{display:flex;gap:8px;margin-bottom:8px;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+.badge{border-radius:4px;padding:2px 8px;background:#1b2538;color:var(--amber)}
+.fmt{color:var(--dim);padding:2px 0}
+.q{font-weight:600;margin:0 0 12px}
+.opt{display:block;width:100%;text-align:left;background:#121b2e;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 8px;cursor:pointer;font:inherit}
+.opt:hover:not(:disabled){border-color:var(--amber)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:#0f2a22}
+.opt.wrong{border-color:var(--bad);background:#2d1418}
+.opt .n{display:inline-block;min-width:1.6em;color:var(--amber);font-weight:700}
+.ans{display:none;border-top:1px solid var(--line);margin-top:10px;padding-top:10px}
+.ans.show{display:block}
+.ans .verdict{font-weight:700;margin-bottom:4px}
+.ans ol{margin:4px 0 8px;padding-left:1.4em}
+.ans .num{color:var(--amber);font-size:.92rem}
+.watch{display:inline-block;margin-top:6px;color:var(--amber);text-decoration:none;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.btn{background:transparent;color:var(--amber);border:1px solid var(--amber);border-radius:6px;padding:6px 12px;cursor:pointer;font:inherit;font-size:.9rem}
+textarea{width:100%;min-height:70px;background:#121b2e;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit}
+footer{color:var(--dim);text-align:center;margin-top:28px;font-size:.9rem}
+@media (max-width:520px){header h1{font-size:1.2rem}.score{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>From Notebook Sketch to Robot | Building Nihok, S1E1</h1>
+  <p class="sub">10 questions to think about, not to memorise: 2 basic, 2 advanced, 2 critical thinking, 2 edge cases, 2 limitations. Think first, write your answer if you like, then reveal.</p>
+  <div class="links">
+    <a href="https://youtu.be/4FAeQKWfNkw">&#9654; Watch the episode</a>
+    <a href="https://github.com/iampaulidrobo/nihok/tree/s1e1">Code at tag s1e1</a>
+  </div>
+</header>
+<div class="bar" id="chips"><span class="score" id="score"></span></div>
+<main id="list"></main>
+<footer>More episodes and question packs coming</footer>
+</div>
+<script id="data" type="application/json">[
+ {
+  "id": "s1e1-q01",
+  "type": "basic",
+  "format": "open",
+  "question": "Every part of Nihok hangs off the chest, one parent for everything. Why must a robot description be a tree with a single root? What would go wrong with two roots?",
+  "answer": "TF works out where any part is by walking up the tree to one shared root and back down. With two roots there is no chain linking the two halves, so nothing can say where the left hand is relative to the head: RViz can't place them, and a planner can't relate a camera to a gripper.",
+  "timestamp": "2:32"
+ },
+ {
+  "id": "s1e1-q02",
+  "type": "basic",
+  "format": "open",
+  "question": "A bent arm looks the same in a 3D model whichever way its elbow turns. Why does a robot description care which axis a joint rotates around?",
+  "answer": "The model is a still picture; the axis is the motion. Get it wrong and the elbow bends sideways, which is exactly what the first RViz try showed. Controllers, kinematics and joint limits are all defined along that axis, so one wrong sign flips everything built on it.",
+  "timestamp": "4:04"
+ },
+ {
+  "id": "s1e1-q03",
+  "type": "advanced",
+  "format": "open",
+  "question": "Each link got a simple box or cylinder for collisions instead of reusing its detailed visual shape. Why would a robot carry two different bodies for the same part?",
+  "answer": "Collision checking runs for every pair of parts on every physics step. Boxes and cylinders are convex and cheap to test; detailed meshes are slow and give jittery contacts. So the robot looks detailed and collides simply, with each body tuned for its own job.",
+  "timestamp": "4:28"
+ },
+ {
+  "id": "s1e1-q04",
+  "type": "advanced",
+  "format": "open",
+  "question": "The first RViz try moved joints the wrong way, and nothing reported an error. How can a robot description be perfectly valid and still wrong? What kind of check would catch it?",
+  "answer": "Validators check structure: tags, parents, units. They can't know what you meant. Only a behaviour check catches intent: move each joint and compare against what it should do, check limits against the real mechanism, and look at the result. That's why the episode moves every joint in RViz.",
+  "timestamp": "4:55"
+ },
+ {
+  "id": "s1e1-q05",
+  "type": "critical",
+  "format": "open",
+  "question": "Nihok started as a shape in Blender and only then became a robot. What do you gain, and what do you risk, by designing from looks instead of from motors and masses?",
+  "answer": "You gain speed and a clear picture everyone understands. You risk parts with no mass or inertia, joints no motor could drive, and no room for wiring or batteries. A pretty model can be physically impossible; the next episode pays for that when physics gets switched on.",
+  "timestamp": "1:08"
+ },
+ {
+  "id": "s1e1-q06",
+  "type": "critical",
+  "format": "open",
+  "question": "Nihok has wheels and legs. For the software, not the hardware, what makes a robot that switches between two kinds of motion harder than either one alone?",
+  "answer": "Two ways of moving means two motion models, two ways of estimating where you are (wheel odometry versus leg kinematics), different contacts with the ground, and a switch between controllers that must not drop the robot halfway. Even the TF tree changes meaning between modes.",
+  "timestamp": "6:19"
+ },
+ {
+  "id": "s1e1-q07",
+  "type": "edge",
+  "format": "open",
+  "question": "A wheel is a continuous joint, a knee is a revolute joint with limits. What would a robot do if its wheel joint were given limits by mistake?",
+  "answer": "It would drive until the wheel reached its limit, about one turn, and then stop as if it had hit a wall. Odometry would stop counting and a controller might keep pushing against a stop that doesn't exist on the real robot.",
+  "timestamp": "6:19"
+ },
+ {
+  "id": "s1e1-q08",
+  "type": "edge",
+  "format": "open",
+  "question": "Two neighbouring links whose collision shapes touch at the joint: what might a physics engine do the moment the simulation starts?",
+  "answer": "It sees two bodies overlapping and pushes them apart every step, so the robot jitters, shakes, or flies apart. The usual fixes are to ignore collisions between adjacent links or to shrink the shapes so they don't touch at rest.",
+  "timestamp": "4:28"
+ },
+ {
+  "id": "s1e1-q09",
+  "type": "limitation",
+  "format": "open",
+  "question": "A robot description can only be a tree: no closed loops. Which real mechanisms can't be described directly, and how do engineers fake them?",
+  "answer": "Parallel linkages, four-bar knees, closed chains like a hand gripping a bar with both arms. They're approximated with mimic joints that copy another joint's angle, with simulator constraints that close the loop, or with SDF, which allows loops.",
+  "timestamp": "2:32"
+ },
+ {
+  "id": "s1e1-q10",
+  "type": "limitation",
+  "format": "open",
+  "question": "In RViz Nihok moved perfectly, with no physics at all. What can RViz never tell you about whether the robot will actually work?",
+  "answer": "RViz only draws poses. It knows nothing about gravity, torque, balance, friction or collisions, so a robot that moves beautifully in RViz can still be too heavy for its motors or fall over at once. You need a physics simulator, or the real thing, for that.",
+  "timestamp": "6:30"
+ }
+]</script>
+<script>
+(function(){
+  var VIDEO = "https://youtu.be/4FAeQKWfNkw";
+  var Q = JSON.parse(document.getElementById("data").textContent);
+  var TYPES = [["all","All"],["basic","Basic"],["advanced","Advanced"],["critical","Critical thinking"],["edge","Edge cases"],["limitation","Limitations"]];
+  var LABEL = {}; TYPES.forEach(function(t){LABEL[t[0]]=t[1];});
+  var FMT = {mcq:"Multiple choice",flow:"Pipeline flow",open:"Open question"};
+  var scored = 0, correct = 0, graded = Q.filter(function(q){return q.format!=="open";}).length;
+  function el(tag, cls, text){var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e;}
+  function secs(ts){var p=ts.split(":").map(Number); return p.length===3?p[0]*3600+p[1]*60+p[2]:p[0]*60+p[1];}
+  function score(){var e=document.getElementById("score"); if(!graded){e.textContent="Think first, then reveal"; return;} e.textContent="Score: "+correct+" / "+scored+" answered ("+graded+" graded)";}
+  function shuffle(a){a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t;} return a;}
+
+  function answerBox(q, verdict, ok){
+    var box = el("div","ans");
+    if(verdict){var v=el("div","verdict",verdict); v.style.color=ok?"var(--ok)":"var(--bad)"; box.appendChild(v);}
+    if(q.format==="flow"){box.appendChild(el("div",null,"Correct order:")); var ol=el("ol"); q.answer.forEach(function(s){ol.appendChild(el("li",null,s));}); box.appendChild(ol);}
+    else if(q.format==="open"){box.appendChild(el("p",null,q.answer));}
+    box.appendChild(el("p",null,q.explanation));
+    if(q.measured) box.appendChild(el("div","num","Measured: "+q.measured));
+    var a = el("a","watch","▶ watch at "+q.timestamp); a.href=VIDEO+"?t="+secs(q.timestamp); a.target="_blank"; a.rel="noopener";
+    box.appendChild(a);
+    return box;
+  }
+
+  function mcq(q, card){
+    var box = answerBox(q,"",true), opts=[];
+    q.options.forEach(function(o){
+      var b = el("button","opt",o); opts.push(b);
+      b.onclick = function(){
+        var ok = o===q.answer; scored++; if(ok) correct++; score();
+        opts.forEach(function(x){x.disabled=true; if(x.textContent===q.answer) x.classList.add("right");});
+        if(!ok) b.classList.add("wrong");
+        var v=el("div","verdict",ok?"Correct.":"Not quite. The answer: "+q.answer); v.style.color=ok?"var(--ok)":"var(--bad)";
+        box.insertBefore(v, box.firstChild); box.classList.add("show");
+      };
+      card.appendChild(b);
+    });
+    card.appendChild(box);
+  }
+
+  function flow(q, card){
+    card.appendChild(el("p","fmt","Click the steps in the order they happen."));
+    var picked=[], btns=[], done=false, box=null, holder=el("div");
+    shuffle(q.options).forEach(function(s){
+      var b = el("button","opt"); var n=el("span","n",""); b.appendChild(n); b.appendChild(document.createTextNode(s)); btns.push(b);
+      b.onclick=function(){
+        if(done||b.disabled) return;
+        picked.push(s); n.textContent=picked.length+"."; b.disabled=true;
+        if(picked.length===q.answer.length) finish(true);
+      };
+      holder.appendChild(b);
+    });
+    card.appendChild(holder);
+    var row=el("div","row"), reset=el("button","btn","Reset"), show=el("button","btn","Show answer");
+    reset.onclick=function(){ if(done) return; picked=[]; btns.forEach(function(b){b.disabled=false; b.firstChild.textContent="";}); };
+    show.onclick=function(){ if(!done) finish(false); };
+    row.appendChild(reset); row.appendChild(show); card.appendChild(row);
+    function finish(attempted){
+      done=true; btns.forEach(function(b){b.disabled=true;});
+      var ok = attempted && picked.join("\n")===q.answer.join("\n");
+      if(attempted){
+        btns.forEach(function(b){var s=b.childNodes[1].textContent; b.classList.add(picked.indexOf(s)===q.answer.indexOf(s)?"right":"wrong");});
+      }
+      scored++; if(ok) correct++; score();
+      box = answerBox(q, attempted?(ok?"Correct order.":"Not quite."):"Answer shown (counts as not correct).", ok);
+      box.classList.add("show"); card.appendChild(box);
+    }
+  }
+
+  function open(q, card){
+    card.appendChild(el("textarea")).placeholder="Your answer (optional, stays in your browser)";
+    var box = answerBox(q,"",true), b=el("button","btn","Show answer");
+    b.onclick=function(){box.classList.add("show"); b.style.display="none";};
+    var row=el("div","row"); row.appendChild(b); card.appendChild(row); card.appendChild(box);
+  }
+
+  var list=document.getElementById("list");
+  Q.forEach(function(q,i){
+    var card=el("section","card"); card.dataset.type=q.type;
+    var m=el("div","meta"); m.appendChild(el("span","badge",LABEL[q.type])); m.appendChild(el("span","fmt",FMT[q.format]+" · Q"+(i+1)));
+    card.appendChild(m); card.appendChild(el("p","q",q.question));
+    ({mcq:mcq,flow:flow,open:open})[q.format](q,card);
+    list.appendChild(card);
+  });
+
+  var chips=document.getElementById("chips"), sc=document.getElementById("score");
+  TYPES.forEach(function(t,i){
+    var c=el("button","chip"+(i===0?" on":""),t[1]);
+    c.onclick=function(){
+      [].forEach.call(chips.querySelectorAll(".chip"),function(x){x.classList.remove("on");}); c.classList.add("on");
+      [].forEach.call(list.children,function(card){card.style.display=(t[0]==="all"||card.dataset.type===t[0])?"":"none";});
+    };
+    chips.insertBefore(c, sc);
+  });
+  score();
+})();
+</script>
+</body>
+</html>

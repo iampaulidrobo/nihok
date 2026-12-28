@@ -1,0 +1,82 @@
+[
+ {
+  "id": "s1e1-q01",
+  "type": "basic",
+  "format": "open",
+  "question": "Every part of Nihok hangs off the chest, one parent for everything. Why must a robot description be a tree with a single root? What would go wrong with two roots?",
+  "answer": "TF works out where any part is by walking up the tree to one shared root and back down. With two roots there is no chain linking the two halves, so nothing can say where the left hand is relative to the head: RViz can't place them, and a planner can't relate a camera to a gripper.",
+  "timestamp": "2:32"
+ },
+ {
+  "id": "s1e1-q02",
+  "type": "basic",
+  "format": "open",
+  "question": "A bent arm looks the same in a 3D model whichever way its elbow turns. Why does a robot description care which axis a joint rotates around?",
+  "answer": "The model is a still picture; the axis is the motion. Get it wrong and the elbow bends sideways, which is exactly what the first RViz try showed. Controllers, kinematics and joint limits are all defined along that axis, so one wrong sign flips everything built on it.",
+  "timestamp": "4:04"
+ },
+ {
+  "id": "s1e1-q03",
+  "type": "advanced",
+  "format": "open",
+  "question": "Each link got a simple box or cylinder for collisions instead of reusing its detailed visual shape. Why would a robot carry two different bodies for the same part?",
+  "answer": "Collision checking runs for every pair of parts on every physics step. Boxes and cylinders are convex and cheap to test; detailed meshes are slow and give jittery contacts. So the robot looks detailed and collides simply, with each body tuned for its own job.",
+  "timestamp": "4:28"
+ },
+ {
+  "id": "s1e1-q04",
+  "type": "advanced",
+  "format": "open",
+  "question": "The first RViz try moved joints the wrong way, and nothing reported an error. How can a robot description be perfectly valid and still wrong? What kind of check would catch it?",
+  "answer": "Validators check structure: tags, parents, units. They can't know what you meant. Only a behaviour check catches intent: move each joint and compare against what it should do, check limits against the real mechanism, and look at the result. That's why the episode moves every joint in RViz.",
+  "timestamp": "4:55"
+ },
+ {
+  "id": "s1e1-q05",
+  "type": "critical",
+  "format": "open",
+  "question": "Nihok started as a shape in Blender and only then became a robot. What do you gain, and what do you risk, by designing from looks instead of from motors and masses?",
+  "answer": "You gain speed and a clear picture everyone understands. You risk parts with no mass or inertia, joints no motor could drive, and no room for wiring or batteries. A pretty model can be physically impossible; the next episode pays for that when physics gets switched on.",
+  "timestamp": "1:08"
+ },
+ {
+  "id": "s1e1-q06",
+  "type": "critical",
+  "format": "open",
+  "question": "Nihok has wheels and legs. For the software, not the hardware, what makes a robot that switches between two kinds of motion harder than either one alone?",
+  "answer": "Two ways of moving means two motion models, two ways of estimating where you are (wheel odometry versus leg kinematics), different contacts with the ground, and a switch between controllers that must not drop the robot halfway. Even the TF tree changes meaning between modes.",
+  "timestamp": "6:19"
+ },
+ {
+  "id": "s1e1-q07",
+  "type": "edge",
+  "format": "open",
+  "question": "A wheel is a continuous joint, a knee is a revolute joint with limits. What would a robot do if its wheel joint were given limits by mistake?",
+  "answer": "It would drive until the wheel reached its limit, about one turn, and then stop as if it had hit a wall. Odometry would stop counting and a controller might keep pushing against a stop that doesn't exist on the real robot.",
+  "timestamp": "6:19"
+ },
+ {
+  "id": "s1e1-q08",
+  "type": "edge",
+  "format": "open",
+  "question": "Two neighbouring links whose collision shapes touch at the joint: what might a physics engine do the moment the simulation starts?",
+  "answer": "It sees two bodies overlapping and pushes them apart every step, so the robot jitters, shakes, or flies apart. The usual fixes are to ignore collisions between adjacent links or to shrink the shapes so they don't touch at rest.",
+  "timestamp": "4:28"
+ },
+ {
+  "id": "s1e1-q09",
+  "type": "limitation",
+  "format": "open",
+  "question": "A robot description can only be a tree: no closed loops. Which real mechanisms can't be described directly, and how do engineers fake them?",
+  "answer": "Parallel linkages, four-bar knees, closed chains like a hand gripping a bar with both arms. They're approximated with mimic joints that copy another joint's angle, with simulator constraints that close the loop, or with SDF, which allows loops.",
+  "timestamp": "2:32"
+ },
+ {
+  "id": "s1e1-q10",
+  "type": "limitation",
+  "format": "open",
+  "question": "In RViz Nihok moved perfectly, with no physics at all. What can RViz never tell you about whether the robot will actually work?",
+  "answer": "RViz only draws poses. It knows nothing about gravity, torque, balance, friction or collisions, so a robot that moves beautifully in RViz can still be too heavy for its motors or fall over at once. You need a physics simulator, or the real thing, for that.",
+  "timestamp": "6:30"
+ }
+]

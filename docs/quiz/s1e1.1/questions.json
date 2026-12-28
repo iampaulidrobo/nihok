@@ -1,0 +1,82 @@
+[
+ {
+  "id": "s1e1.1-q01",
+  "type": "basic",
+  "format": "open",
+  "question": "Nihok moved fine in RViz, then collapsed in Gazebo within seconds. What does a physics simulator add that RViz simply ignored?",
+  "answer": "Gravity, mass, inertia, contact and torque. In RViz a joint is just an angle you set; in Gazebo something has to hold every joint against gravity. With no controllers and no sensible masses, nothing does, so the robot folds.",
+  "timestamp": "0:49"
+ },
+ {
+  "id": "s1e1.1-q02",
+  "type": "basic",
+  "format": "open",
+  "question": "Why does each link need an inertia tensor and not just a mass? What does inertia change about how a part moves?",
+  "answer": "Mass says how hard it is to push a part; inertia says how hard it is to spin it, and that depends on where the mass sits. A long arm and a compact block of the same weight turn very differently, so wrong inertia gives spinning, wobbling or sluggish parts.",
+  "timestamp": "9:05"
+ },
+ {
+  "id": "s1e1.1-q03",
+  "type": "advanced",
+  "format": "open",
+  "question": "Tiny or zero inertia values often make a simulation explode rather than just look a bit wrong. Why does a physics solver hate very small inertias next to large ones?",
+  "answer": "A small force on a nearly weightless part means a huge acceleration, and with a fixed time step the solver overshoots, corrects and overshoots again until it blows up. Very small next to very large values make the equations numerically stiff.",
+  "timestamp": "9:05"
+ },
+ {
+  "id": "s1e1.1-q04",
+  "type": "advanced",
+  "format": "open",
+  "question": "The robot description is generated from two rule files instead of editing the exported file by hand. Why is generating it safer than editing it?",
+  "answer": "The next export from Blender overwrites every hand edit. Rules are reapplied the same way every time: one source of truth, nothing forgotten, and the differences are reviewable. Hand edits drift; generated files don't.",
+  "timestamp": "6:35"
+ },
+ {
+  "id": "s1e1.1-q05",
+  "type": "critical",
+  "format": "open",
+  "question": "The Blender export had dozens of problems. Is a robot description correct once Gazebo stops complaining? What else must be true?",
+  "answer": "No complaints only means it parses and doesn't explode. It must also match reality: masses and inertias close to the real parts, limits that match the real motors, collision shapes that cover the body, axes that turn the right way. Standing still in simulation proves very little about all of that.",
+  "timestamp": "5:04"
+ },
+ {
+  "id": "s1e1.1-q06",
+  "type": "critical",
+  "format": "open",
+  "question": "Joint limits make the simulated robot safer. Could limits ever hide a real problem instead of fixing it?",
+  "answer": "Yes: a controller that would drive a joint past its range gets quietly clipped in simulation and looks fine. On hardware the same command hits a mechanical stop or breaks something. Limits should match the hardware, and the controller should respect them rather than rely on being clamped.",
+  "timestamp": "11:18"
+ },
+ {
+  "id": "s1e1.1-q07",
+  "type": "edge",
+  "format": "open",
+  "question": "What happens if a joint's limit range doesn't include the angle the robot starts in?",
+  "answer": "At the first step the solver finds the joint outside its allowed range and forces it back in one go: a violent snap, a jump, or an explosion. Start poses must sit inside every limit.",
+  "timestamp": "11:18"
+ },
+ {
+  "id": "s1e1.1-q08",
+  "type": "edge",
+  "format": "open",
+  "question": "Shrink the whole robot to a tenth of its size but keep the same masses. What changes in how it falls, and in how stable the simulation is?",
+  "answer": "Gravity pulls it down just as fast, but inertia scales with size squared, so it becomes about a hundred times easier to spin. It tips over far faster and the solver struggles with the tiny inertias. Small robots usually need smaller time steps.",
+  "timestamp": "9:05"
+ },
+ {
+  "id": "s1e1.1-q09",
+  "type": "limitation",
+  "format": "open",
+  "question": "Nihok now stands because a controller holds every joint at its angle. Is that how a humanoid really stands? What's missing?",
+  "answer": "It's a statue holding a pose, not balance. A real humanoid has motors with torque limits and has to keep its centre of mass over its feet, reacting to every push. Balance control is a separate problem that this setup doesn't solve.",
+  "timestamp": "11:46"
+ },
+ {
+  "id": "s1e1.1-q10",
+  "type": "limitation",
+  "format": "open",
+  "question": "The collision shapes are simple boxes and cylinders. Where would simple shapes give a wrong answer about what Nihok can do?",
+  "answer": "Grasping (fingers are not boxes), squeezing through tight gaps, feet on uneven ground, and parts that touch each other closely. Boxes are fine for not walking into walls; for contact-rich tasks the shape matters.",
+  "timestamp": "10:46"
+ }
+]
