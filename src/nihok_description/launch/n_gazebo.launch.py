@@ -61,6 +61,9 @@ def nodes(context):
                         "-Y", LaunchConfiguration("yaw").perform(context)]),
         Node(package="ros_gz_bridge", executable="parameter_bridge", output="screen",
              parameters=[{"config_file": os.path.join(share, "param", "n_gaz_bridge.yaml")}]),
+        # the eyes' pictures (S1E1.5): image_bridge is made for images
+        Node(package="ros_gz_image", executable="image_bridge", output="screen",
+             arguments=["left/image_raw", "right/image_raw"], parameters=[{"use_sim_time": True}]),
     ]
 
 

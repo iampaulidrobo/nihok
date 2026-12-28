@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="nihok">
+
+  <!-- ........................... EYES ................................... -->
+  <!-- S1E1.5: on Nihok's chakra map the cameras sit in the eyes, either side of Ajna (the brow): two cameras on the
+       face of the head, 12 cm apart (the baseline), 1.80 m above the floor. One eye gives a picture; two give depth.
+       Each eye has two frames:
+         n_<side>_eye_link           x forward, y left, z up: the robot's way, where Gazebo's camera looks along x
+         n_<side>_eye_optical_frame  z forward, x right, y down: the camera's way, what ROS images are stamped with
+       Topics: <side>/image_raw (bridged by ros_gz_image) and <side>/camera_info (K and the image size).          -->
+  <xacro:property name="eye_x" value="0.13"/>       <!-- the face: half the 0.26 m head -->
+  <xacro:property name="eye_y" value="0.06"/>       <!-- half the baseline -->
+  <xacro:property name="eye_z" value="0.17"/>       <!-- above the head joint: 1.632 + 0.17 = 1.80 m -->
+
+  <xacro:macro name="eye" params="side sign">
+    <link name="n_${side}_eye_link">
+      <visual>
+        <geometry><cylinder radius="0.02" length="0.01"/></geometry>
+        <origin xyz="0 0 0" rpy="0 1.5708 0"/>
+        <material name="eye_black"><color rgba="0.02 0.02 0.02 1"/></material>
+      </visual>
+      <inertial>
+        <mass value="0.02"/>
+        <inertia ixx="0.000002" ixy="0" ixz="0" iyy="0.000002" iyz="0" izz="0.000002"/>
+      </inertial>
+    </link>
+    <joint name="n_${side}_eye_joint" type="fixed">
+      <parent link="n_head_link"/>
+      <child link="n_${side}_eye_link"/>
+      <origin xyz="${eye_x} ${sign * eye_y} ${eye_z}" rpy="0 0 0"/>
+    </joint>
+    <!-- a quarter turn about z, then a quarter turn about x: x forward → z forward, y left → x right, z up → y down -->
+    <link name="n_${side}_eye_optical_frame"/>
+    <joint name="n_${side}_eye_optical_joint" type="fixed">
+      <parent link="n_${side}_eye_link"/>
+      <child link="n_${side}_eye_optical_frame"/>
+      <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+    </joint>
+    <gazebo reference="n_${side}_eye_link">
+      <sensor name="${side}_eye" type="camera">
+        <gz_frame_id>n_${side}_eye_optical_frame</gz_frame_id>
+        <topic>${side}/image_raw</topic>
+        <update_rate>15</update_rate>
+        <camera>
+          <camera_info_topic>${side}/camera_info</camera_info_topic>   <!-- inside <camera>, or Gazebo ignores it -->
+          <horizontal_fov>1.047198</horizontal_fov>   <!-- 60°: fx = 320 / tan 30° = 554.3 px -->
+          <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+          <clip><near>0.1</near><far>50</far></clip>
+          <noise><type>gaussian</type><mean>0.0</mean><stddev>0.007</stddev></noise>
+        </camera>
+        <always_on>1</always_on>
+        <visualize>false</visualize>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+
+  <xacro:eye side="left" sign="1"/>
+  <xacro:eye side="right" sign="-1"/>
+
+</robot>

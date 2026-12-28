@@ -166,6 +166,22 @@ What arrives on `/points` (`ros2 topic echo --once --no-arr /points`):
 | `data` | 524,288 bytes | the points themselves |
 | `is_dense` | false | rays that hit nothing are stored as ±inf, so not every point is real |
 
+### Cameras in the eyes
+
+`urdf/camera.gazebo.xacro` gives Nihok two eyes either side of the brow (Ajna): `n_left_eye_link` and
+`n_right_eye_link` on the face of the head, 12 cm apart, 1.80 m above the floor. Each is a camera of 640 × 480 at
+15 frames a second with a 60° field of view (a focal length of 554 px), and each has an optical frame under it
+(z out of the lens, x right, y down), which is what the images are stamped with.
+
+    ngazebo                                          # then, in another terminal:
+    ros2 run rqt_image_view rqt_image_view /left/image_raw
+    ros2 topic echo --once /left/camera_info --field k     # 554.26, 0, 320 / 0, 554.26, 240 / 0, 0, 1
+
+| Topic | What |
+|---|---|
+| `/left/image_raw`, `/right/image_raw` | the pictures, through `ros_gz_image`'s image bridge |
+| `/left/camera_info`, `/right/camera_info` | K (the focal length and the image centre), the image size |
+
 ## Episodes
 
 Each episode of the YouTube series has a git tag with the code as it stood at the end of that episode.
@@ -177,6 +193,7 @@ Each episode of the YouTube series has a git tag with the code as it stood at th
 | S1E1.2 Building a small world | [`s1e1.2`](https://github.com/iampaulidrobo/nihok/tree/s1e1.2) | how a ROS 2 build works, what's in a world file, a floor plan, building it in the Gazebo GUI from wall pieces and plain shapes, Save world as, spawning in the corridor, `/scan` in the walls, the real time factor, the launch file node by node |
 | S1E1.3 A real city from OpenStreetMap | [`s1e1.3`](https://github.com/iampaulidrobo/nihok/tree/s1e1.3) | how OpenStreetMap stores a place (nodes, ways, relations, tags), exporting an area, `osm_to_world.py`: projection, heights, roads, clipping, the world file and collision boxes, Nihok's home placed in the neighbourhood (`--home`, the spawn table), a crash from meshes without normals, boxes vs meshes, `/scan` outside, the launch file with RViz |
 | S1E1.4 LiDAR | [`s1e1.4`](https://github.com/iampaulidrobo/nihok/tree/s1e1.4) | Nihok's chakra map, time of flight, inside a LiDAR, azimuth and elevation, 2D vs 3D, the LiDAR on the crown (`lidar:=2d\|3d\|both`, noise), LaserScan and PointCloud2 field by field, why a KD-tree, scan matching (ICP) |
+| S1E1.5 Cameras in the eyes | [`s1e1.5`](https://github.com/iampaulidrobo/nihok/tree/s1e1.5) | the pinhole and K, lens distortion, two eyes and disparity, the optical frame, calibration and block matching, two cameras in the eyes, their images and camera_info |
 
 To try an episode's code: `git checkout s1e1.4` (or any tag), then the steps under "Run it".
 
