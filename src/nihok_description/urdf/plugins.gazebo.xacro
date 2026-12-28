@@ -2,18 +2,8 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="nihok">
 
     <!-- ........................... SENSOR PLUGIN ................................... -->
-    <!-- The LiDAR moved to urdf/lidar.gazebo.xacro in S1E1.4 (on the head; lidar:=2d|3d|both).
-         The IMU stays on the right thigh until S1E1.6. -->
-
-    <gazebo reference="n_vrightsecondary_link">
-        <sensor name="imu_sensor" type="imu">
-            <gz_frame_id>n_vrightsecondary_link</gz_frame_id>
-            <always_on>1</always_on>
-            <update_rate>1</update_rate>
-            <visualize>true</visualize>
-            <topic>imu</topic>
-        </sensor>
-    </gazebo>
+    <!-- The LiDAR moved to urdf/lidar.gazebo.xacro in S1E1.4 (the crown), the eyes are urdf/camera.gazebo.xacro
+         (S1E1.5), and the IMU moved to urdf/imu.gazebo.xacro in S1E1.6 (the navel). -->
 
     <!-- ........................... JOINT STATES ................................... -->
     <!-- publishes every joint's position on gz "joint_states"; the bridge passes it to ROS /joint_states -->

@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="nihok">
+
+  <!-- ........................... IMU ................................... -->
+  <!-- S1E1.6: on Nihok's chakra map the IMU sits at the navel, Manipura: on the chest at its centre of mass
+       (the chest link's inertial origin, x -0.015), 1.27 m above the floor. There it feels the whole body tilt and
+       turn, not a limb swinging. Until S1E1.6 it was on the right thigh, at 1 Hz, with no noise.
+       What it measures, 200 times a second, in its own frame (x forward, y left, z up):
+         linear_acceleration   specific force, m/s²: standing still it reads +9.81 on z (the floor pushing up)
+         angular_velocity      rad/s about x, y, z
+       Gazebo can also hand over the true orientation; that is switched off: like a real IMU, it measures only
+       acceleration and turn rate, and the orientation has to be worked out from them. The noise is a cheap MEMS IMU's: white noise on every sample, plus a bias drawn
+       once per run that integration turns into drift.                                                        -->
+  <link name="n_imu_link"/>
+  <joint name="n_imu_joint" type="fixed">
+    <parent link="n_chest_link"/>
+    <child link="n_imu_link"/>
+    <origin xyz="-0.015 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <xacro:macro name="noisy" params="sd bias">
+    <noise type="gaussian"><mean>0</mean><stddev>${sd}</stddev><bias_mean>${bias}</bias_mean><bias_stddev>${bias / 4}</bias_stddev></noise>
+  </xacro:macro>
+
+  <gazebo reference="n_imu_link">
+    <sensor name="imu_sensor" type="imu">
+      <gz_frame_id>n_imu_link</gz_frame_id>
+      <topic>imu</topic>
+      <update_rate>200</update_rate>
+      <always_on>1</always_on>
+      <visualize>false</visualize>
+      <enable_metrics>false</enable_metrics>
+      <imu>
+        <enable_orientation>false</enable_orientation>
+        <angular_velocity>                                   <!-- 0.003 rad/s ≈ 0.17 °/s per sample; bias 0.005 rad/s ≈ 0.29 °/s -->
+          <x><xacro:noisy sd="0.003" bias="0.005"/></x>
+          <y><xacro:noisy sd="0.003" bias="0.005"/></y>
+          <z><xacro:noisy sd="0.003" bias="0.005"/></z>
+        </angular_velocity>
+        <linear_acceleration>                                <!-- 0.02 m/s² per sample; bias 0.05 m/s² -->
+          <x><xacro:noisy sd="0.02" bias="0.05"/></x>
+          <y><xacro:noisy sd="0.02" bias="0.05"/></y>
+          <z><xacro:noisy sd="0.02" bias="0.05"/></z>
+        </linear_acceleration>
+      </imu>
+    </sensor>
+  </gazebo>
+
+</robot>

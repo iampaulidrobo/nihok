@@ -4,6 +4,7 @@
   <xacro:include filename="$(find nihok_description)/urdf/camera.gazebo.xacro" />
   <xacro:include filename="$(find nihok_description)/urdf/castor.gazebo.xacro" />
   <xacro:include filename="$(find nihok_description)/urdf/control.gazebo.xacro" />
+  <xacro:include filename="$(find nihok_description)/urdf/imu.gazebo.xacro" />
   <xacro:include filename="$(find nihok_description)/urdf/lidar.gazebo.xacro" />
   <xacro:include filename="$(find nihok_description)/urdf/material.gazebo.xacro" />
   <xacro:include filename="$(find nihok_description)/urdf/plugins.gazebo.xacro" />

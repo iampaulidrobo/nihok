@@ -182,6 +182,16 @@ What arrives on `/points` (`ros2 topic echo --once --no-arr /points`):
 | `/left/image_raw`, `/right/image_raw` | the pictures, through `ros_gz_image`'s image bridge |
 | `/left/camera_info`, `/right/camera_info` | K (the focal length and the image centre), the image size |
 
+### IMU at the navel
+
+`urdf/imu.gazebo.xacro` puts the IMU at the navel (Manipura), on the chest at its centre of mass, 1.27 m up, where
+it feels the whole body tilt and turn. 200 readings a second, with the noise and bias of a cheap MEMS chip; Gazebo's
+true orientation is switched off, as on a real IMU: `/imu` holds acceleration and turn rate only.
+
+    ngazebo                                          # then, in another terminal:
+    ros2 topic echo /imu --field linear_acceleration # about 9.8 on z, standing still: gravity
+    ros2 run rqt_plot rqt_plot /imu/angular_velocity/x /imu/linear_acceleration/y
+
 ## Episodes
 
 Each episode of the YouTube series has a git tag with the code as it stood at the end of that episode.
@@ -194,6 +204,7 @@ Each episode of the YouTube series has a git tag with the code as it stood at th
 | S1E1.3 A real city from OpenStreetMap | [`s1e1.3`](https://github.com/iampaulidrobo/nihok/tree/s1e1.3) | how OpenStreetMap stores a place (nodes, ways, relations, tags), exporting an area, `osm_to_world.py`: projection, heights, roads, clipping, the world file and collision boxes, Nihok's home placed in the neighbourhood (`--home`, the spawn table), a crash from meshes without normals, boxes vs meshes, `/scan` outside, the launch file with RViz |
 | S1E1.4 LiDAR | [`s1e1.4`](https://github.com/iampaulidrobo/nihok/tree/s1e1.4) | Nihok's chakra map, time of flight, inside a LiDAR, azimuth and elevation, 2D vs 3D, the LiDAR on the crown (`lidar:=2d\|3d\|both`, noise), LaserScan and PointCloud2 field by field, why a KD-tree, scan matching (ICP) |
 | S1E1.5 Cameras in the eyes | [`s1e1.5`](https://github.com/iampaulidrobo/nihok/tree/s1e1.5) | the pinhole and K, lens distortion, two eyes and disparity, the optical frame, calibration and block matching, two cameras in the eyes, their images and camera_info |
+| S1E1.6 IMU at the navel | [`s1e1.6`](https://github.com/iampaulidrobo/nihok/tree/s1e1.6) | inside an accelerometer and a gyroscope, noise, bias and drift, the complementary filter, the IMU at the navel, /imu standing and falling |
 
 To try an episode's code: `git checkout s1e1.4` (or any tag), then the steps under "Run it".
 
