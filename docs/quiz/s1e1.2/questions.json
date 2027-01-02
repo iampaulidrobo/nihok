@@ -1,0 +1,82 @@
+[
+ {
+  "id": "s1e1.2-q01",
+  "type": "basic",
+  "format": "open",
+  "question": "A simulated wall could be paper-thin. Why make it 15 cm thick?",
+  "answer": "Physics moves in steps. Something fast can be on one side of a thin wall in one step and on the other side in the next, never touching it. Thickness gives the solver a chance to catch the contact and push back.",
+  "timestamp": "6:18"
+ },
+ {
+  "id": "s1e1.2-q02",
+  "type": "basic",
+  "format": "open",
+  "question": "Gazebo checks physics a thousand times a second. What would a robot feel differently at a hundred?",
+  "answer": "Contacts get coarse: feet sink into the floor and bounce, joints wobble, fast things pass through each other. Fewer steps run faster but less stably. It's speed against accuracy.",
+  "timestamp": "3:53"
+ },
+ {
+  "id": "s1e1.2-q03",
+  "type": "advanced",
+  "format": "open",
+  "question": "A movable box slowed the simulation; a static one cost almost nothing. What does the engine do every millisecond for one that it skips for the other?",
+  "answer": "For a movable body it checks contacts against everything nearby, solves the forces and updates its velocity and position. A static body never moves, so pairs of static bodies are never checked and there's nothing to integrate. The episode's numbers: 0.75 against 0.94 to 0.98 of real time.",
+  "timestamp": "7:49"
+ },
+ {
+  "id": "s1e1.2-q04",
+  "type": "advanced",
+  "format": "open",
+  "question": "Give a mapping robot a building where every room looks the same. What goes wrong, and why does one odd dead end help?",
+  "answer": "It can't tell the rooms apart, so it recognises a place it has never been, joins the wrong parts of its map and bends the whole thing. Unique features like a dead end or an odd-shaped room give it something to tell places apart.",
+  "timestamp": "5:10"
+ },
+ {
+  "id": "s1e1.2-q05",
+  "type": "critical",
+  "format": "open",
+  "question": "Our world is perfect: flat floor, square walls, no dust. Is a robot that works here more or less trustworthy in a real house? What would you add first to make the simulation lie less?",
+  "answer": "Less: it has only been tested where nothing is ever unexpected. First add sensor noise and clutter, then odd surfaces (glass, dark fabric), uneven floors, and random variation in the layout, so the algorithm can't rely on the world being tidy.",
+  "timestamp": "5:10"
+ },
+ {
+  "id": "s1e1.2-q06",
+  "type": "critical",
+  "format": "open",
+  "question": "Building the world by hand in the GUI, or generating it from a script: which is better science, and when does each lose?",
+  "answer": "By hand, every feature is there on purpose, which suits a few designed tests. A script is repeatable, easy to vary and easy to track in git, which suits testing on hundreds of layouts. Hand-built loses on scale; scripted loses on intent.",
+  "timestamp": "6:18"
+ },
+ {
+  "id": "s1e1.2-q07",
+  "type": "edge",
+  "format": "open",
+  "question": "Spawned half inside a wall, Nihok didn't explode; the simulation just crawled. What is the solver fighting? And what if the wall had been movable?",
+  "answer": "Every step it tries to push two overlapping shapes apart, and the static wall never gives, so the contact never resolves and every step is expensive. A movable wall would have been shoved away, maybe launched across the room.",
+  "timestamp": "9:35"
+ },
+ {
+  "id": "s1e1.2-q08",
+  "type": "edge",
+  "format": "open",
+  "question": "A ray goes out through a doorway and hits nothing. What should a map do with that nothing, and what happens if it treats it as a wall?",
+  "answer": "No return means the space was free at least up to the sensor's range, so the map can clear it but must not draw anything at the end. Treating no return as a hit draws walls that don't exist, right across every doorway.",
+  "timestamp": "10:01"
+ },
+ {
+  "id": "s1e1.2-q09",
+  "type": "limitation",
+  "format": "open",
+  "question": "Our walls are plain. Which would fool a real LiDAR: a glass door, a mirror or a black curtain? How?",
+  "answer": "All three. Glass lets most of the beam through, so the door is invisible. A mirror reflects it, so the robot sees a room behind the mirror. Black fabric absorbs it, so nothing comes back. A world of plain walls tests none of these.",
+  "timestamp": "7:49"
+ },
+ {
+  "id": "s1e1.2-q10",
+  "type": "limitation",
+  "format": "open",
+  "question": "Nothing in our world ever moves. Map it on Monday, move a chair on Tuesday: what breaks, and how do real robots avoid trusting yesterday too much?",
+  "answer": "The map now shows a chair where there's free space and misses the new one; localisation can get confused and plans go wrong. Real systems update maps as they go, let old observations fade, and treat movable things differently from walls.",
+  "timestamp": "5:10"
+ }
+]
